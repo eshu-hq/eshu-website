@@ -1,16 +1,15 @@
 {
   "_sync": {
     "upstreamRepo": "eshu-hq/eshu",
-    "upstreamCommit": "cdeaa674bd16789cdcc90e21ed979a71394cfea9",
+    "upstreamCommit": "69b78fd12d14452aaaabde70c29d8ebf45489975",
     "refreshedAt": "2026-12-28",
     "upstreamFiles": [
       "go/internal/capabilitycatalog/data/surface-inventory.generated.json",
       "go/internal/capabilitycatalog/data/catalog.generated.json",
-      "apps/console/src/appRoutePaths.ts",
       "REPOSITORIES.md",
       "README.md"
     ],
-    "refreshNote": "Mirror exact counts, collector lanes, CLI command families, and verified public blob paths from eshu-hq/eshu when platform surface counts or linked docs change. Update upstreamCommit and refreshedAt to the verified eshu-hq/eshu HEAD SHA and capture date, and update src/siteContentFacts.ts and index.html in the same PR."
+    "refreshNote": "Mirror exact counts, collector lanes, CLI command families, and verified public blob paths from eshu-hq/eshu when platform surface counts or linked docs change. Update upstreamCommit and refreshedAt to the verified eshu-hq/eshu HEAD SHA and capture date, and update src/siteContentFacts.ts and index.html in the same PR. Console page counts are tracked from eshu-hq/eshu-console src/appRoutePaths.ts (verified at b3738c2ef7e933ee45da3227a36b94464377ae28); apps/console was removed from eshu-hq/eshu."
   },
   "mcpToolsRegistered": 228,
   "mcpToolsProductionProfile": 224,
@@ -20,8 +19,8 @@
   "programmingLanguages": 20,
   "optionalStandaloneCollectors": 19,
   "experimentalCollectors": 1,
-  "productRepos": 34,
-  "orgRepos": 35,
+  "productRepos": 37,
+  "orgRepos": 38,
   "verifiedCapabilities": 208,
   "cliCommands": [
     "admin-status",
@@ -32,7 +31,6 @@
     "collector-document-import",
     "collector-git",
     "collector-media-import",
-    "console",
     "core-api",
     "derived-planner",
     "docs-cli-env-refs",
