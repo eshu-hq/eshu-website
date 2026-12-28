@@ -11,6 +11,7 @@ interface EshuMetadataSnapshot {
   _sync: {
     upstreamRepo: string;
     upstreamCommit: string;
+    refreshedAt: string;
     upstreamFiles: string[];
     refreshNote: string;
   };
@@ -122,6 +123,10 @@ describe("siteContent", () => {
 
     expect(snapshot._sync.upstreamRepo).toBe("eshu-hq/eshu");
     expect(snapshot._sync.upstreamCommit).toMatch(/^[0-9a-f]{40}$/);
+    expect(snapshot._sync.refreshedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(new Date(`${snapshot._sync.refreshedAt}T00:00:00Z`).toISOString().slice(0, 10)).toBe(
+      snapshot._sync.refreshedAt,
+    );
     expect(snapshot._sync.upstreamFiles.length).toBeGreaterThan(0);
 
     const inventoryCollectorLanes = [...snapshot.collectorLanes].sort();

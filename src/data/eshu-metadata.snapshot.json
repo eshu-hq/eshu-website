@@ -2,6 +2,7 @@
   "_sync": {
     "upstreamRepo": "eshu-hq/eshu",
     "upstreamCommit": "cdeaa674bd16789cdcc90e21ed979a71394cfea9",
+    "refreshedAt": "2026-12-28",
     "upstreamFiles": [
       "go/internal/capabilitycatalog/data/surface-inventory.generated.json",
       "go/internal/capabilitycatalog/data/catalog.generated.json",
@@ -9,7 +10,7 @@
       "REPOSITORIES.md",
       "README.md"
     ],
-    "refreshNote": "Mirror exact counts, collector lanes, CLI command families, and verified public blob paths from eshu-hq/eshu when platform surface counts or linked docs change. Update upstreamCommit to the verified eshu-hq/eshu HEAD SHA and update src/siteContentFacts.ts and index.html in the same PR."
+    "refreshNote": "Mirror exact counts, collector lanes, CLI command families, and verified public blob paths from eshu-hq/eshu when platform surface counts or linked docs change. Update upstreamCommit and refreshedAt to the verified eshu-hq/eshu HEAD SHA and capture date, and update src/siteContentFacts.ts and index.html in the same PR."
   },
   "mcpToolsRegistered": 228,
   "mcpToolsProductionProfile": 224,

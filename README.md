@@ -39,11 +39,27 @@ To keep this repository decoupled from the main `eshu-hq/eshu` monorepo while
 preventing count drift between marketing copy and shipped capabilities,
 [`src/data/eshu-metadata.snapshot.json`](src/data/eshu-metadata.snapshot.json)
 pins the verified platform counts, collector lanes, CLI command families, and
-upstream `eshu-hq/eshu` documentation blob paths from a recorded commit SHA.
+upstream `eshu-hq/eshu` documentation blob paths from a recorded commit SHA
+(`_sync.upstreamCommit`) and capture date (`_sync.refreshedAt`).
+
+### Automated Freshness Check
+
+[`.github/workflows/snapshot-freshness.yml`](.github/workflows/snapshot-freshness.yml)
+runs weekly on Mondays at 14:00 UTC (and on manual `workflow_dispatch`) with
+read-only permissions to prevent a stale pin from staying green silently. It
+compares `_sync.upstreamCommit` against `eshu-hq/eshu` `main` HEAD via the
+GitHub API, reports the age since `_sync.refreshedAt`, and inspects the compare
+diff for changes to `REPOSITORIES.md`, `specs/surface-inventory.v1.yaml`,
+`README.md`, `_sync.upstreamFiles`, and `verifiedBlobPaths`. The workflow warns
+when upstream `main` moves without touching watched files and fails when a
+watched file changes, a verified blob path is removed or renamed, the compare
+diff hits the 300-file cap, or a drifted snapshot exceeds 30 days since
+`_sync.refreshedAt`.
 
 When upstream counts or linked docs change in `eshu-hq/eshu`:
 
-1. Update `src/data/eshu-metadata.snapshot.json` (including `_sync.upstreamCommit`).
+1. Update `src/data/eshu-metadata.snapshot.json` (including
+   `_sync.upstreamCommit` and `_sync.refreshedAt`).
 2. Update `src/siteContentFacts.ts`, `src/siteContentLinks.ts`, and `index.html`
    as needed so all copy and metadata stay consistent.
 3. Run `npm test`, `npm run build`, and `npm run site:review`.

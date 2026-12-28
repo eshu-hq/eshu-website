@@ -152,7 +152,7 @@ jobs:
   deploy-cloudflare-pages:
     name: Deploy to Cloudflare Pages
     needs: [build-and-test, lint-and-format, audit, marketing-review]
-    if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && vars.ESHU_CLOUDFLARE_PAGES_ENABLED == 'true' }}
+    if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.ESHU_CLOUDFLARE_PAGES_ENABLED == 'true' }}
     timeout-minutes: 10
     runs-on: ubuntu-24.04
     permissions:
@@ -180,4 +180,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site-dist --project-name=eshu
+          command: pages deploy site-dist --project-name=eshu --branch=main

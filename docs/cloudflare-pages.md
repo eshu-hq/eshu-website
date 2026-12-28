@@ -93,7 +93,8 @@ The Pages output directory is also declared in `wrangler.jsonc`:
 ### Opt-in GitHub Actions Deploy
 
 `.github/workflows/ci.yml` includes an opt-in `deploy-cloudflare-pages` job on
-pushes to `main` (and `workflow_dispatch`) when enabled via repository settings:
+pushes to `main` (and `workflow_dispatch` on `main`) when enabled via repository
+settings:
 
 | GitHub setting | Kind | Purpose |
 | --- | --- | --- |

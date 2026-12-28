@@ -38,4 +38,13 @@ describe("Cloudflare Pages configuration", () => {
 
     expect(pagesRunbook).toContain("Workers Builds are not a release gate");
   });
+
+  it("restricts GitHub Actions Cloudflare Pages deploys to main", () => {
+    const ciWorkflow = readFileSync(join(process.cwd(), ".github/workflows/ci.yml"), "utf8");
+
+    expect(ciWorkflow).toContain(
+      "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'",
+    );
+    expect(ciWorkflow).toContain("pages deploy site-dist --project-name=eshu --branch=main");
+  });
 });
