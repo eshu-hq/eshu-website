@@ -1,7 +1,7 @@
 {
   "_sync": {
     "upstreamRepo": "eshu-hq/eshu",
-    "upstreamCommit": "69b78fd12d14452aaaabde70c29d8ebf45489975",
+    "upstreamCommit": "c68973cba714b5f1b26f1ac3688a603a12e65ce7",
     "refreshedAt": "2026-12-28",
     "upstreamFiles": [
       "go/internal/capabilitycatalog/data/surface-inventory.generated.json",
@@ -24,8 +24,8 @@
   "programmingLanguages": 20,
   "optionalStandaloneCollectors": 19,
   "experimentalCollectors": 1,
-  "productRepos": 37,
-  "orgRepos": 38,
+  "productRepos": 39,
+  "orgRepos": 40,
   "verifiedCapabilities": 208,
   "cliCommands": [
     "admin-status",
@@ -33,9 +33,7 @@
     "bootstrap-index",
     "capability-inventory",
     "collector-component-extension",
-    "collector-document-import",
     "collector-git",
-    "collector-media-import",
     "core-api",
     "derived-planner",
     "docs-cli-env-refs",

@@ -1,7 +1,7 @@
 /** Primary GitHub repository for Eshu core and docs. */
 export const githubHref = "https://github.com/eshu-hq/eshu";
 
-/** GitHub organization holding all 37 product (38 active public) Eshu repositories. */
+/** GitHub organization holding all 39 product (40 active public) Eshu repositories. */
 export const orgHref = "https://github.com/eshu-hq";
 
 /** Deployment repository holding Helm charts, Docker Compose, and GitOps examples. */
