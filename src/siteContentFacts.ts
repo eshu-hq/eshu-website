@@ -27,8 +27,8 @@ export const siteFacts = {
   programmingLanguages: 20,
   optionalStandaloneCollectors: 19,
   experimentalCollectors: 1,
-  productRepos: 34,
-  orgRepos: 35,
+  productRepos: 37,
+  orgRepos: 38,
   verifiedCapabilities: 208,
-  cliCommandFamilies: 32,
+  cliCommandFamilies: 31,
 } as const;

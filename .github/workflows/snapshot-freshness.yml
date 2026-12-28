@@ -45,6 +45,10 @@ jobs:
           const verifiedBlobPaths = Array.isArray(snapshot.verifiedBlobPaths)
             ? snapshot.verifiedBlobPaths
             : [];
+          const consoleSync = sync.consoleUpstream ?? {};
+          const consoleRepo = consoleSync.repo;
+          const consolePinnedCommit = consoleSync.commit;
+          const consoleFiles = Array.isArray(consoleSync.files) ? consoleSync.files : [];
 
           if (typeof repo !== "string" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
             console.error(`::error file=${snapshotPath}::Invalid _sync.upstreamRepo: ${String(repo)}`);
@@ -56,6 +60,33 @@ jobs:
           }
           if (typeof refreshedAt !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(refreshedAt)) {
             console.error(`::error file=${snapshotPath}::Invalid _sync.refreshedAt: ${String(refreshedAt)}`);
+            process.exit(1);
+          }
+          if (
+            typeof consoleRepo !== "string" ||
+            !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(consoleRepo)
+          ) {
+            console.error(
+              `::error file=${snapshotPath}::Invalid _sync.consoleUpstream.repo: ${String(consoleRepo)}`,
+            );
+            process.exit(1);
+          }
+          if (
+            typeof consolePinnedCommit !== "string" ||
+            !/^[0-9a-f]{40}$/.test(consolePinnedCommit)
+          ) {
+            console.error(
+              `::error file=${snapshotPath}::Invalid _sync.consoleUpstream.commit: ${String(consolePinnedCommit)}`,
+            );
+            process.exit(1);
+          }
+          if (
+            consoleFiles.length === 0 ||
+            !consoleFiles.every((file) => typeof file === "string" && file.length > 0)
+          ) {
+            console.error(
+              `::error file=${snapshotPath}::Invalid _sync.consoleUpstream.files: ${JSON.stringify(consoleSync.files)}`,
+            );
             process.exit(1);
           }
 
@@ -101,12 +132,25 @@ jobs:
             throw new Error(`Unexpected HEAD SHA from ${repo}: ${String(headSha)}`);
           }
 
+          const consoleHeadData = await fetchJson(
+            `https://api.github.com/repos/${consoleRepo}/commits/main`,
+          );
+          const consoleHeadSha = consoleHeadData.sha;
+          const consoleHeadDate = consoleHeadData.commit?.committer?.date ?? "unknown";
+
+          if (typeof consoleHeadSha !== "string" || !/^[0-9a-f]{40}$/.test(consoleHeadSha)) {
+            throw new Error(`Unexpected HEAD SHA from ${consoleRepo}: ${String(consoleHeadSha)}`);
+          }
+
           const summaryLines = [
             "## Upstream Metadata Snapshot Freshness",
             "",
             `- **Upstream repo**: \`${repo}\` (\`main\`)`,
             `- **Pinned commit**: \`${pinnedCommit}\``,
             `- **Upstream HEAD**: \`${headSha}\` (${headDate})`,
+            `- **Console upstream repo**: \`${consoleRepo}\` (\`main\`)`,
+            `- **Console pinned commit**: \`${consolePinnedCommit}\``,
+            `- **Console upstream HEAD**: \`${consoleHeadSha}\` (${consoleHeadDate})`,
             `- **Snapshot refreshedAt**: \`${refreshedAt}\` (${ageDays} day(s) ago)`,
           ];
 
@@ -118,82 +162,137 @@ jobs:
             }
           }
 
+          const failureReasons = [];
+
           if (headSha === pinnedCommit) {
-            summaryLines.push("- **Status**: Up to date (pinned commit matches upstream `main` HEAD).");
+            summaryLines.push(
+              "- **Status (eshu-hq/eshu)**: Up to date (pinned commit matches upstream `main` HEAD).",
+            );
+          } else {
+            const compare = await fetchJson(
+              `https://api.github.com/repos/${repo}/compare/${pinnedCommit}...${headSha}`,
+            );
+            const files = Array.isArray(compare.files) ? compare.files : [];
+            const compareTruncated = files.length >= 300;
+
+            const changedWatched = files.filter(
+              (file) =>
+                watchedFiles.has(file.filename) ||
+                (typeof file.previous_filename === "string" &&
+                  watchedFiles.has(file.previous_filename)),
+            );
+            const brokenBlobLinks = files.filter(
+              (file) =>
+                (file.status === "removed" || file.status === "renamed") &&
+                (verifiedBlobSet.has(file.filename) ||
+                  (typeof file.previous_filename === "string" &&
+                    verifiedBlobSet.has(file.previous_filename))),
+            );
+
+            summaryLines.push(
+              `- **Compare status**: \`${compare.status ?? "unknown"}\` (${compare.ahead_by ?? "?"} commit(s) ahead, ${files.length}${compareTruncated ? "+" : ""} file(s) changed)`,
+              `- **Compare URL**: ${compare.html_url ?? `https://github.com/${repo}/compare/${pinnedCommit}...${headSha}`}`,
+              `- **Watched files changed**: ${changedWatched.length === 0 ? "none" : changedWatched.map((f) => `\`${f.filename}\` (${f.status})`).join(", ")}`,
+            );
+
+            if (brokenBlobLinks.length > 0) {
+              summaryLines.push(
+                `- **Removed/renamed verified blob paths**: ${brokenBlobLinks.map((f) => `\`${f.previous_filename ?? f.filename}\` (${f.status})`).join(", ")}`,
+              );
+            }
+
+            if (changedWatched.length > 0) {
+              failureReasons.push(
+                `watched upstream files changed (${changedWatched.map((f) => f.filename).join(", ")})`,
+              );
+            }
+            if (brokenBlobLinks.length > 0) {
+              failureReasons.push(
+                `verified public blob paths were removed or renamed (${brokenBlobLinks.map((f) => f.previous_filename ?? f.filename).join(", ")})`,
+              );
+            }
+            if (compareTruncated) {
+              failureReasons.push(
+                "compare diff hit the 300-file API cap so watched file drift cannot be ruled out",
+              );
+            }
+            if (ageDays > maxStaleDays) {
+              failureReasons.push(
+                `snapshot is ${ageDays} days old (threshold: ${maxStaleDays} days) while upstream main moved`,
+              );
+            }
+          }
+
+          const consoleWatchedFiles = new Set(consoleFiles);
+
+          if (consoleHeadSha === consolePinnedCommit) {
+            summaryLines.push(
+              "- **Status (eshu-console)**: Up to date (pinned commit matches upstream `main` HEAD).",
+            );
+          } else {
+            const consoleCompare = await fetchJson(
+              `https://api.github.com/repos/${consoleRepo}/compare/${consolePinnedCommit}...${consoleHeadSha}`,
+            );
+            const consoleChangedFiles = Array.isArray(consoleCompare.files)
+              ? consoleCompare.files
+              : [];
+            const consoleCompareTruncated = consoleChangedFiles.length >= 300;
+
+            const changedConsoleWatched = consoleChangedFiles.filter(
+              (file) =>
+                consoleWatchedFiles.has(file.filename) ||
+                (typeof file.previous_filename === "string" &&
+                  consoleWatchedFiles.has(file.previous_filename)),
+            );
+
+            summaryLines.push(
+              `- **Console compare status**: \`${consoleCompare.status ?? "unknown"}\` (${consoleCompare.ahead_by ?? "?"} commit(s) ahead, ${consoleChangedFiles.length}${consoleCompareTruncated ? "+" : ""} file(s) changed)`,
+              `- **Console compare URL**: ${consoleCompare.html_url ?? `https://github.com/${consoleRepo}/compare/${consolePinnedCommit}...${consoleHeadSha}`}`,
+              `- **Console watched files changed**: ${changedConsoleWatched.length === 0 ? "none" : changedConsoleWatched.map((f) => `\`${f.filename}\` (${f.status})`).join(", ")}`,
+            );
+
+            if (changedConsoleWatched.length > 0) {
+              failureReasons.push(
+                `console watched upstream files changed (${changedConsoleWatched.map((f) => f.filename).join(", ")})`,
+              );
+            }
+            if (consoleCompareTruncated) {
+              failureReasons.push(
+                "console compare diff hit the 300-file API cap so watched file drift cannot be ruled out",
+              );
+            }
+            if (ageDays > maxStaleDays) {
+              failureReasons.push(
+                `snapshot is ${ageDays} days old (threshold: ${maxStaleDays} days) while console upstream main moved`,
+              );
+            }
+          }
+
+          if (headSha === pinnedCommit && consoleHeadSha === consolePinnedCommit) {
+            summaryLines.push(
+              "- **Result**: Up to date (both pinned commits match upstream `main` HEADs).",
+            );
             writeSummary(summaryLines);
             process.exit(0);
-          }
-
-          const compare = await fetchJson(
-            `https://api.github.com/repos/${repo}/compare/${pinnedCommit}...${headSha}`,
-          );
-          const files = Array.isArray(compare.files) ? compare.files : [];
-          const compareTruncated = files.length >= 300;
-
-          const changedWatched = files.filter(
-            (file) =>
-              watchedFiles.has(file.filename) ||
-              (typeof file.previous_filename === "string" && watchedFiles.has(file.previous_filename)),
-          );
-          const brokenBlobLinks = files.filter(
-            (file) =>
-              (file.status === "removed" || file.status === "renamed") &&
-              (verifiedBlobSet.has(file.filename) ||
-                (typeof file.previous_filename === "string" &&
-                  verifiedBlobSet.has(file.previous_filename))),
-          );
-
-          summaryLines.push(
-            `- **Compare status**: \`${compare.status ?? "unknown"}\` (${compare.ahead_by ?? "?"} commit(s) ahead, ${files.length}${compareTruncated ? "+" : ""} file(s) changed)`,
-            `- **Compare URL**: ${compare.html_url ?? `https://github.com/${repo}/compare/${pinnedCommit}...${headSha}`}`,
-            `- **Watched files changed**: ${changedWatched.length === 0 ? "none" : changedWatched.map((f) => `\`${f.filename}\` (${f.status})`).join(", ")}`,
-          );
-
-          if (brokenBlobLinks.length > 0) {
-            summaryLines.push(
-              `- **Removed/renamed verified blob paths**: ${brokenBlobLinks.map((f) => `\`${f.previous_filename ?? f.filename}\` (${f.status})`).join(", ")}`,
-            );
-          }
-
-          const failureReasons = [];
-          if (changedWatched.length > 0) {
-            failureReasons.push(
-              `watched upstream files changed (${changedWatched.map((f) => f.filename).join(", ")})`,
-            );
-          }
-          if (brokenBlobLinks.length > 0) {
-            failureReasons.push(
-              `verified public blob paths were removed or renamed (${brokenBlobLinks.map((f) => f.previous_filename ?? f.filename).join(", ")})`,
-            );
-          }
-          if (compareTruncated) {
-            failureReasons.push(
-              "compare diff hit the 300-file API cap so watched file drift cannot be ruled out",
-            );
-          }
-          if (ageDays > maxStaleDays) {
-            failureReasons.push(
-              `snapshot is ${ageDays} days old (threshold: ${maxStaleDays} days) while upstream main moved`,
-            );
           }
 
           if (failureReasons.length > 0) {
             const detail = failureReasons.join("; ");
             summaryLines.push(
-              `- **Result**: **STALE / DRIFT DETECTED** — ${detail}. Refresh \`${snapshotPath}\` (including \`_sync.upstreamCommit\` and \`_sync.refreshedAt\`) and sync \`src/siteContentFacts.ts\`, \`src/siteContentLinks.ts\`, and \`index.html\`.`,
+              `- **Result**: **STALE / DRIFT DETECTED** — ${detail}. Refresh \`${snapshotPath}\` (including \`_sync.upstreamCommit\`, \`_sync.consoleUpstream.commit\`, and \`_sync.refreshedAt\`) and sync \`src/siteContentFacts.ts\`, \`src/siteContentLinks.ts\`, and \`index.html\`.`,
             );
             writeSummary(summaryLines);
             console.error(
-              `::error file=${snapshotPath}::Snapshot pin ${pinnedCommit.slice(0, 10)} (refreshed ${refreshedAt}, ${ageDays}d ago) is behind ${repo}@${headSha.slice(0, 10)}: ${detail}.`,
+              `::error file=${snapshotPath}::Snapshot pins (eshu ${pinnedCommit.slice(0, 10)}, console ${consolePinnedCommit.slice(0, 10)}; refreshed ${refreshedAt}, ${ageDays}d ago) are behind upstream main: ${detail}.`,
             );
             process.exit(1);
           }
 
           summaryLines.push(
-            `- **Result**: Upstream \`main\` moved by ${compare.ahead_by ?? "?"} commit(s), but watched inventory/doc files are unchanged and snapshot age (${ageDays}d) is within ${maxStaleDays}d.`,
+            `- **Result**: Upstream \`main\` moved, but watched inventory/doc/console files are unchanged and snapshot age (${ageDays}d) is within ${maxStaleDays}d.`,
           );
           writeSummary(summaryLines);
           console.warn(
-            `::warning file=${snapshotPath}::Snapshot pin ${pinnedCommit.slice(0, 10)} (refreshed ${refreshedAt}, ${ageDays}d ago) is behind ${repo}@${headSha.slice(0, 10)} by ${compare.ahead_by ?? "?"} commit(s); watched files unchanged.`,
+            `::warning file=${snapshotPath}::Snapshot pins (eshu ${pinnedCommit.slice(0, 10)}, console ${consolePinnedCommit.slice(0, 10)}; refreshed ${refreshedAt}, ${ageDays}d ago) are behind upstream main; watched files unchanged.`,
           );
           EOF
