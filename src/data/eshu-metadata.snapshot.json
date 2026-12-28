@@ -9,6 +9,11 @@
       "REPOSITORIES.md",
       "README.md"
     ],
+    "consoleUpstream": {
+      "repo": "eshu-hq/eshu-console",
+      "commit": "b3738c2ef7e933ee45da3227a36b94464377ae28",
+      "files": ["src/appRoutePaths.ts"]
+    },
     "refreshNote": "Mirror exact counts, collector lanes, CLI command families, and verified public blob paths from eshu-hq/eshu when platform surface counts or linked docs change. Update upstreamCommit and refreshedAt to the verified eshu-hq/eshu HEAD SHA and capture date, and update src/siteContentFacts.ts and index.html in the same PR. Console page counts are tracked from eshu-hq/eshu-console src/appRoutePaths.ts (verified at b3738c2ef7e933ee45da3227a36b94464377ae28); apps/console was removed from eshu-hq/eshu."
   },
   "mcpToolsRegistered": 228,

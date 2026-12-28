@@ -40,7 +40,9 @@ preventing count drift between marketing copy and shipped capabilities,
 [`src/data/eshu-metadata.snapshot.json`](src/data/eshu-metadata.snapshot.json)
 pins the verified platform counts, collector lanes, CLI command families, and
 upstream `eshu-hq/eshu` documentation blob paths from a recorded commit SHA
-(`_sync.upstreamCommit`) and capture date (`_sync.refreshedAt`).
+(`_sync.upstreamCommit`) and capture date (`_sync.refreshedAt`). Console page
+counts come from the separately pinned `eshu-hq/eshu-console` commit
+(`_sync.consoleUpstream.commit`, route source `src/appRoutePaths.ts`).
 
 ### Automated Freshness Check
 
@@ -50,16 +52,20 @@ read-only permissions to prevent a stale pin from staying green silently. It
 compares `_sync.upstreamCommit` against `eshu-hq/eshu` `main` HEAD via the
 GitHub API, reports the age since `_sync.refreshedAt`, and inspects the compare
 diff for changes to `REPOSITORIES.md`, `specs/surface-inventory.v1.yaml`,
-`README.md`, `_sync.upstreamFiles`, and `verifiedBlobPaths`. The workflow warns
-when upstream `main` moves without touching watched files and fails when a
-watched file changes, a verified blob path is removed or renamed, the compare
-diff hits the 300-file cap, or a drifted snapshot exceeds 30 days since
-`_sync.refreshedAt`.
+`README.md`, `_sync.upstreamFiles`, and `verifiedBlobPaths`. It also compares
+`_sync.consoleUpstream.commit` against `eshu-hq/eshu-console` `main` HEAD and
+inspects that compare diff for changes to `_sync.consoleUpstream.files`. The
+workflow warns when upstream `main` moves without touching watched files and
+fails when a watched file changes, a verified blob path is removed or renamed,
+a compare diff hits the 300-file cap, or a drifted snapshot exceeds 30 days
+since `_sync.refreshedAt`.
 
-When upstream counts or linked docs change in `eshu-hq/eshu`:
+When upstream counts or linked docs change in `eshu-hq/eshu` or console routes
+change in `eshu-hq/eshu-console`:
 
 1. Update `src/data/eshu-metadata.snapshot.json` (including
-   `_sync.upstreamCommit` and `_sync.refreshedAt`).
+   `_sync.upstreamCommit`, `_sync.consoleUpstream.commit`, and
+   `_sync.refreshedAt`).
 2. Update `src/siteContentFacts.ts`, `src/siteContentLinks.ts`, and `index.html`
    as needed so all copy and metadata stay consistent.
 3. Run `npm test`, `npm run build`, and `npm run site:review`.

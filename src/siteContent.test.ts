@@ -13,6 +13,11 @@ interface EshuMetadataSnapshot {
     upstreamCommit: string;
     refreshedAt: string;
     upstreamFiles: string[];
+    consoleUpstream: {
+      repo: string;
+      commit: string;
+      files: string[];
+    };
     refreshNote: string;
   };
   mcpToolsRegistered: number;
@@ -132,6 +137,11 @@ describe("siteContent", () => {
       snapshot._sync.refreshedAt,
     );
     expect(snapshot._sync.upstreamFiles.length).toBeGreaterThan(0);
+    expect(snapshot._sync.consoleUpstream.repo).toMatch(/^[^/]+\/[^/]+$/);
+    expect(snapshot._sync.consoleUpstream.repo).toBe("eshu-hq/eshu-console");
+    expect(snapshot._sync.consoleUpstream.commit).toMatch(/^[0-9a-f]{40}$/);
+    expect(snapshot._sync.consoleUpstream.files.length).toBeGreaterThan(0);
+    expect(snapshot._sync.consoleUpstream.files).toContain("src/appRoutePaths.ts");
 
     const inventoryCollectorLanes = [...snapshot.collectorLanes].sort();
 
