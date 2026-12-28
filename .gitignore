@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build and test outputs
+dist/
+site-dist/
+coverage/
+*.tsbuildinfo
+.eslintcache
+
+# Marketing-site browser review artifacts (`npm run site:review`)
+site-review-artifacts/
+.playwright-browsers/
+
+# Environment files
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+*.log
+*.tmp
+*.bak
+
+# Local agent / worktree scratch
+.worktrees/
