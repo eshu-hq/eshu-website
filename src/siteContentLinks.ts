@@ -35,6 +35,10 @@ export const architectureDocHref =
 export const readinessDocHref =
   "https://github.com/eshu-hq/eshu/blob/main/docs/public/reference/collector-reducer-readiness.md";
 
+/** Telemetry, metrics, traces, and canonical logging reference. */
+export const telemetryDocHref =
+  "https://github.com/eshu-hq/eshu/blob/main/docs/public/reference/telemetry/index.md";
+
 /** Public supply-chain demo runbook. */
 export const supplyChainDemoHref =
   "https://github.com/eshu-hq/eshu/blob/main/docs/public/supply-chain-traceability.md";

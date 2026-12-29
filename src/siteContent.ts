@@ -16,6 +16,7 @@ import {
   repositoriesHref,
   securityHref,
   supplyChainDemoHref,
+  telemetryDocHref,
 } from "./siteContentLinks";
 import { capabilityTabs, metrics, pipeline, principles, surfaces } from "./siteContentProduct";
 import { opsFacts, roleScenarios, rolloutPhases } from "./siteContentRoles";
@@ -62,6 +63,7 @@ export const siteContent = {
     docs: docsHref,
     repositories: repositoriesHref,
     readiness: readinessDocHref,
+    telemetry: telemetryDocHref,
   },
   hero: {
     eyebrow: "MIT-licensed · Self-hosted · Zero vendor telemetry",
@@ -103,6 +105,7 @@ export const siteContent = {
         { label: "First Successful Run", href: firstRunDocHref },
         { label: "Connect MCP", href: mcpDocHref },
         { label: "Architecture", href: architectureDocHref },
+        { label: "Telemetry Reference", href: telemetryDocHref },
       ],
     },
     {
