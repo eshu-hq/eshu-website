@@ -1,8 +1,8 @@
 {
   "_sync": {
     "upstreamRepo": "eshu-hq/eshu",
-    "upstreamCommit": "c68973cba714b5f1b26f1ac3688a603a12e65ce7",
-    "refreshedAt": "2026-12-28",
+    "upstreamCommit": "22a67be9a005bc650acb1a2eb1e6aab273da7e92",
+    "refreshedAt": "2026-12-29",
     "upstreamFiles": [
       "go/internal/capabilitycatalog/data/surface-inventory.generated.json",
       "go/internal/capabilitycatalog/data/catalog.generated.json",
@@ -95,6 +95,7 @@
     "docs/public/index.md",
     "docs/public/mcp/index.md",
     "docs/public/reference/collector-reducer-readiness.md",
+    "docs/public/reference/telemetry/index.md",
     "docs/public/supply-chain-traceability.md"
   ]
 }
