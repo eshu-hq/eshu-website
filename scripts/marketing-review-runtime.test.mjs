@@ -40,7 +40,7 @@ describe("marketing review runtime", () => {
     const script = await readFile(new URL("./marketing-review.mjs", import.meta.url), "utf8");
     const linksSrc = await readFile(new URL("../src/siteContentLinks.ts", import.meta.url), "utf8");
 
-    expect(script).toContain("https://github.com/eshu-hq/eshu/blob/main/docs/public/index.md");
-    expect(linksSrc).toContain("docs/public/index.md");
+    expect(script).toContain("https://docs.geteshu.com/");
+    expect(linksSrc).toContain("https://docs.geteshu.com/");
   });
 });

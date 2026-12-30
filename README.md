@@ -4,6 +4,18 @@ Static Vite + React marketing site for [Eshu](https://github.com/eshu-hq/eshu),
 the self-hosted organizational context graph. Built into `site-dist` and
 deployed to Cloudflare Pages at `https://geteshu.com/`.
 
+```mermaid
+flowchart LR
+  Eshu["eshu-hq/eshu<br/>platform counts & docs"] -->|pinned snapshot<br/>_sync.upstreamCommit| Snap["src/data/eshu-metadata.snapshot.json"]
+  Console["eshu-hq/eshu-console<br/>6 workspaces: Atlas, Services,<br/>Repositories, Security, Infra, System"] -->|pinned routes<br/>_sync.consoleUpstream.commit| Snap
+  Cli["eshu-hq/eshu-cli<br/>user-facing CLI families"] --> Snap
+  Snap --> Facts["src/siteContentFacts.ts<br/>+ site copy & index.html"]
+  Facts --> Build["npm run build<br/>Vite + React"]
+  Build --> Dist["site-dist/"]
+  Dist --> Pages["Cloudflare Pages<br/>https://geteshu.com/"]
+  Pages -->|Read the docs| Docs["https://docs.geteshu.com/"]
+```
+
 ## Requirements
 
 - Node.js `22.22.2` (pinned in [`.nvmrc`](.nvmrc))
@@ -38,11 +50,14 @@ Screenshots and `marketing-review.json` are written to the gitignored
 To keep this repository decoupled from the main `eshu-hq/eshu` monorepo while
 preventing count drift between marketing copy and shipped capabilities,
 [`src/data/eshu-metadata.snapshot.json`](src/data/eshu-metadata.snapshot.json)
-pins the verified platform counts, collector lanes, CLI command families, and
-upstream `eshu-hq/eshu` documentation blob paths from a recorded commit SHA
-(`_sync.upstreamCommit`) and capture date (`_sync.refreshedAt`). Console page
-counts come from the separately pinned `eshu-hq/eshu-console` commit
-(`_sync.consoleUpstream.commit`, route source `src/appRoutePaths.ts`).
+pins the verified platform counts, collector lanes, user-facing `eshu-cli`
+command families, and upstream `eshu-hq/eshu` documentation blob paths from a
+recorded commit SHA (`_sync.upstreamCommit`) and capture date
+(`_sync.refreshedAt`). The v2 Console workspace count (6: Atlas, Services,
+Repositories, Security, Infra, System) comes from the separately pinned
+`eshu-hq/eshu-console` commit (`_sync.consoleUpstream.commit`, route source
+`src/appRoutePaths.ts`). Repository counts follow `REPOSITORIES.md`
+(40 product repos) and the live public `eshu-hq` org count (46).
 
 ### Automated Freshness Check
 

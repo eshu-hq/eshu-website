@@ -15,7 +15,7 @@ export const siteFacts = {
     "Eshu — self-hosted organizational context graph for code, supply chain, cloud, and runtime",
   pageTitle: "Eshu | Self-hosted context graph for code, supply chain, cloud, and runtime",
   metaDescription:
-    "Eshu connects source code, packages, container images, SBOMs, Terraform, Kubernetes, cloud posture, and runtime topology into one self-hosted, evidence-backed graph — served via 228 read-only MCP tools (224 in production profile), standalone eshu-api, eshu-cli, and a 47-page Console. MIT-licensed.",
+    "Eshu connects source code, packages, container images, SBOMs, Terraform, Kubernetes, cloud posture, and runtime topology into one self-hosted, evidence-backed graph — served via 228 read-only MCP tools (224 in production profile), standalone eshu-api, eshu-cli, and a 6-workspace Console. MIT-licensed.",
   ogTitle: "Eshu | Self-hosted context graph from source code to runtime",
   ogDescription:
     "One queryable, evidence-backed graph across 20 programming languages, 9+ IaC formats, built-in Git/IaC intake, and 19 optional + 1 experimental read-only collectors. MIT-licensed, self-hosted, zero vendor telemetry.",
@@ -23,12 +23,12 @@ export const siteFacts = {
   mcpToolsProductionProfile: 224,
   httpApiRoutes: 341,
   correlationPipelines: 97,
-  consolePages: 47,
+  consoleWorkspaces: 6,
   programmingLanguages: 20,
   optionalStandaloneCollectors: 19,
   experimentalCollectors: 1,
-  productRepos: 39,
-  orgRepos: 40,
+  productRepos: 40,
+  orgRepos: 46,
   verifiedCapabilities: 208,
-  cliCommandFamilies: 29,
+  cliCommandFamilies: 36,
 } as const;
