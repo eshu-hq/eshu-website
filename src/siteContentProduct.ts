@@ -25,9 +25,9 @@ export const metrics: readonly MetricStat[] = [
     detail: `Run inside one reducer worker (not ${siteFacts.correlationPipelines} pods)`,
   },
   {
-    value: String(siteFacts.consolePages),
-    label: "Console UI pages",
-    detail: "With OIDC, SAML, RBAC & TOTP MFA",
+    value: String(siteFacts.consoleWorkspaces),
+    label: "Console workspaces",
+    detail: "Atlas · Services · Repositories · Security · Infra · System",
   },
   {
     value: String(siteFacts.programmingLanguages),
@@ -289,12 +289,12 @@ export const surfaces: readonly SurfaceItem[] = [
   },
   {
     title: "Self-Hosted Console",
-    metric: `${siteFacts.consolePages} product & admin pages`,
+    metric: `${siteFacts.consoleWorkspaces} workspaces`,
     description:
-      "Read-only web UI for visual graph exploration, security triage, operations, and built-in enterprise governance — all MIT.",
+      "Read-only v2 web UI organized into six workspaces for visual graph exploration, security triage, operations, and built-in enterprise governance — all MIT.",
     bullets: [
-      "Explorer, Code Graph, Exposure Path, Service Atlas, Reachable Vulns, Drift & Replatforming",
-      "Operations Live Board, Freshness Causality, Collector Readiness & Capability Matrix",
+      "Atlas (/), Services (/services) & Repositories (/repositories) for graph, service, and code exploration",
+      "Security (/security), Infra (/infra) & System (/system) for findings, cloud/IaC drift, and operations",
       "Built-in OIDC, SAML, GitHub SSO, TOTP MFA, RBAC roles, scoped tokens & audit logs",
     ],
   },
@@ -302,10 +302,10 @@ export const surfaces: readonly SurfaceItem[] = [
     title: "CLI",
     metric: `${siteFacts.cliCommandFamilies} command families`,
     description:
-      "Standalone eshu-cli owns user queries and client setup (eshu mcp setup) against eshu-api, while core eshu handles admin, indexing, graph, and component commands.",
+      "Standalone eshu-cli owns user queries and client setup (eshu mcp setup) against eshu-api, while core eshu-admin handles Postgres operator work.",
     bullets: [
       "eshu-cli: eshu mcp setup, repository & service queries, and API reads",
-      "Core eshu: admin, graph, index, mcp start, and component management",
+      "User-facing families from list, find, and trace to docs, vuln-scan, and demo",
       "Portable JSON/Markdown/HTML evidence packets, operator digests & redacted bundles",
     ],
   },
@@ -322,7 +322,7 @@ export const surfaces: readonly SurfaceItem[] = [
   },
   {
     title: "Go Collector SDK & Host",
-    metric: `${siteFacts.productRepos} product repos (${siteFacts.orgRepos} org)`,
+    metric: `${siteFacts.productRepos} product repos (${siteFacts.orgRepos} public org repos)`,
     description:
       "Build and run out-of-tree read-only collectors without importing Eshu core, managed with fail-closed producer grants.",
     bullets: [

@@ -118,7 +118,8 @@ export function CollectorEcosystemSection(): React.JSX.Element {
           <span className="section-kicker">
             {siteContent.facts.optionalStandaloneCollectors} optional +{" "}
             {siteContent.facts.experimentalCollectors} experimental collectors · built-in Git/IaC ·{" "}
-            {siteContent.facts.productRepos} product repos ({siteContent.facts.orgRepos} org)
+            {siteContent.facts.productRepos} product repos ({siteContent.facts.orgRepos} public org
+            repos)
           </span>
           <h2 id="collectors-title">Read-only collectors, off by default</h2>
           <p>
@@ -351,10 +352,10 @@ export function SurfacesSection(): React.JSX.Element {
               </div>
               <div className="console-mini-body">
                 <div className="console-mini-nav">
-                  <span>Service Atlas</span>
-                  <span className="is-active">Exposure Path</span>
-                  <span>Reachable Vulns</span>
-                  <span>Ops Live Board</span>
+                  <span>Atlas</span>
+                  <span className="is-active">Services</span>
+                  <span>Security</span>
+                  <span>System</span>
                 </div>
                 <div className="console-mini-badges">
                   <span>OIDC / SAML</span>

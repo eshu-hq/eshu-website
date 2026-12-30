@@ -24,7 +24,7 @@ interface EshuMetadataSnapshot {
   mcpToolsProductionProfile: number;
   httpApiRoutes: number;
   correlationPipelines: number;
-  consolePages: number;
+  consoleWorkspaces: number;
   programmingLanguages: number;
   optionalStandaloneCollectors: number;
   experimentalCollectors: number;
@@ -65,9 +65,7 @@ describe("siteContent", () => {
     });
     expect(siteContent.hero.secondaryCta.label).toBe("Read the docs");
     expect(siteContent.hero.secondaryCta.href).toBe(siteContent.links.docs);
-    expect(siteContent.links.docs).toBe(
-      "https://github.com/eshu-hq/eshu/blob/main/docs/public/index.md",
-    );
+    expect(siteContent.links.docs).toBe("https://docs.geteshu.com/");
 
     const serialized = JSON.stringify(siteContent);
     expect(serialized).not.toContain("docs/internal/");
@@ -90,6 +88,13 @@ describe("siteContent", () => {
       "42 Console",
       "42-page Console",
       "42 product & admin pages",
+      "47-page Console",
+      "47 product & admin pages",
+      "47 Console",
+      "39 product repos",
+      "All 39 Product",
+      "40 org)",
+      "29 command families",
       "31 repositories",
       "31 Repositories",
       "31-repo",
@@ -154,12 +159,26 @@ describe("siteContent", () => {
 
     expect(facts.httpApiRoutes).toBe(snapshot.httpApiRoutes);
     expect(facts.correlationPipelines).toBe(snapshot.correlationPipelines);
-    expect(facts.consolePages).toBe(snapshot.consolePages);
+    expect(facts.consoleWorkspaces).toBe(snapshot.consoleWorkspaces);
+    expect(facts.consoleWorkspaces).toBe(6);
+    const serializedContent = JSON.stringify(siteContent);
+    for (const workspace of [
+      "Atlas (/)",
+      "Services (/services)",
+      "Repositories (/repositories)",
+      "Security (/security)",
+      "Infra (/infra)",
+      "System (/system)",
+    ]) {
+      expect(serializedContent, `missing v2 Console workspace: ${workspace}`).toContain(workspace);
+    }
     expect(facts.programmingLanguages).toBe(snapshot.programmingLanguages);
     expect(facts.optionalStandaloneCollectors).toBe(snapshot.optionalStandaloneCollectors);
     expect(facts.experimentalCollectors).toBe(snapshot.experimentalCollectors);
     expect(facts.productRepos).toBe(snapshot.productRepos);
+    expect(facts.productRepos).toBe(40);
     expect(facts.orgRepos).toBe(snapshot.orgRepos);
+    expect(facts.orgRepos).toBe(46);
     expect(facts.verifiedCapabilities).toBe(snapshot.verifiedCapabilities);
     expect(facts.cliCommandFamilies).toBe(snapshot.cliCommands.length);
     for (const internalCommand of [
@@ -169,14 +188,27 @@ describe("siteContent", () => {
       "search-bench",
       "audit-preflight",
       "collector-synth-zero",
+      "capability-inventory",
+      "docs-cli-env-refs",
+      "fact-envelope-adapter",
+      "fact-kind-registry",
+      "factschema-diff",
+      "payload-usage-manifest",
+      "tagged-vet-cache",
+      "token-diff",
     ]) {
       expect(snapshot.cliCommands).not.toContain(internalCommand);
     }
+    for (const command of snapshot.cliCommands) {
+      expect(command, `internal mock binary in cliCommands: ${command}`).not.toMatch(/^mock-/);
+      expect(command, `internal gate binary in cliCommands: ${command}`).not.toMatch(/-gate$/);
+    }
+    expect(snapshot.cliCommands).not.toContain("tagged-vet-cache");
 
     expect(metricsByLabel["Read-only MCP tools"]).toBe(String(facts.mcpToolsRegistered));
     expect(metricsByLabel["HTTP API routes"]).toBe(String(facts.httpApiRoutes));
     expect(metricsByLabel["Correlation pipelines"]).toBe(String(facts.correlationPipelines));
-    expect(metricsByLabel["Console UI pages"]).toBe(String(facts.consolePages));
+    expect(metricsByLabel["Console workspaces"]).toBe(String(facts.consoleWorkspaces));
     expect(metricsByLabel["Programming languages"]).toBe(String(facts.programmingLanguages));
     expect(metricsByLabel["Optional collectors"]).toBe(String(facts.optionalStandaloneCollectors));
 
@@ -236,8 +268,8 @@ describe("siteContent", () => {
     const sitemap = readRepoFile("public/sitemap.xml");
     expect(sitemap).toContain('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
     expect(sitemap).toContain(`<loc>${facts.canonicalUrl}</loc>`);
-    // Sitemaps must stay single-host per sitemaps.org, and docs.geteshu.com
-    // remains excluded until external Cloudflare Pages DNS setup completes.
+    // Sitemaps must stay single-host per sitemaps.org, so the separate
+    // docs.geteshu.com host stays out of this site's sitemap.
     expect(sitemap).not.toContain(facts.docsSiteUrl);
 
     const favicon = readFileSync(resolve(__dirname, "..", "public/favicon.ico"));

@@ -218,7 +218,7 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     badge: "Docker Compose & Helm",
     prerequisites:
       "Requires Docker Compose or Kubernetes + Helm, plus standalone eshu-cli (v0.2.3+) for eshu first-run (pulls prebuilt GHCR images, no Go toolchain needed)",
-    description: `Run standalone eshu-api, standalone eshu-mcp, core intake & reducer, the ${siteFacts.consolePages}-page Console UI, Postgres, and Neo4j locally or as a shared team service.`,
+    description: `Run standalone eshu-api, standalone eshu-mcp, core intake & reducer, the ${siteFacts.consoleWorkspaces}-workspace Console UI, Postgres, and Neo4j locally or as a shared team service.`,
     commands: [
       "git clone https://github.com/eshu-hq/eshu-deploy.git && cd eshu-deploy",
       'export ESHU_FILESYSTEM_HOST_ROOT="$HOME/src/my-repos"',

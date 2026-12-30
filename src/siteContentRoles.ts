@@ -7,7 +7,7 @@ export const roleScenarios: readonly RoleScenario[] = [
     id: "support-admin",
     role: "Support & Sysadmin",
     context: "Customer escalation or ownership handoff",
-    interfaceLabel: "Console · Service Atlas / CLI",
+    interfaceLabel: "Console · Services (/services) / CLI",
     prompt:
       "What does checkout-api run in prod, who owns it, what changed recently, and which runbook applies?",
     answerSummary:
@@ -39,7 +39,7 @@ export const roleScenarios: readonly RoleScenario[] = [
     id: "secops",
     role: "SecOps & AppSec",
     context: "Zero-day CVE triage & exposure review",
-    interfaceLabel: "Console · Reachable Vulns / CI SARIF",
+    interfaceLabel: "Console · Security (/security) / CI SARIF",
     prompt:
       "Which deployed workloads actually reach CVE-2025-13465, and can untrusted HTTP input hit a privileged cloud sink?",
     answerSummary:
@@ -55,7 +55,7 @@ export const roleScenarios: readonly RoleScenario[] = [
     id: "sre",
     role: "SRE & On-Call",
     context: "2 AM production incident triage",
-    interfaceLabel: "MCP / Console · Incident Context",
+    interfaceLabel: "MCP / Console · System (/system)",
     prompt:
       "PagerDuty just paged on checkout-api. What changed before the alert, and is it safe to roll back?",
     answerSummary:
@@ -71,7 +71,7 @@ export const roleScenarios: readonly RoleScenario[] = [
     id: "platform",
     role: "Platform Engineer",
     context: "Terraform governance & infrastructure change risk",
-    interfaceLabel: "CLI / Console · IaC & Cloud Drift",
+    interfaceLabel: "CLI / Console · Infra (/infra)",
     prompt:
       "Which AWS resources aren't managed in Terraform, and what depends on this shared RDS module?",
     answerSummary:
@@ -87,7 +87,7 @@ export const roleScenarios: readonly RoleScenario[] = [
     id: "cto",
     role: "CTO & VP Engineering",
     context: "Scaling institutional memory across teams",
-    interfaceLabel: "Console · Executive Rollups / Ask Eshu",
+    interfaceLabel: "Console · Atlas (/) / Ask Eshu",
     prompt:
       "How do we keep institutional knowledge accurate as teams grow, and what is our real security and migration posture?",
     answerSummary:
@@ -145,7 +145,7 @@ export const rolloutPhases: readonly RolloutPhase[] = [
 export const opsFacts: readonly OpsFact[] = [
   {
     title: "Decoupled services, deployed together via eshu-deploy",
-    detail: `Deploy via Docker Compose or Helm from eshu-deploy: core intake and reducer (running all ${siteFacts.correlationPipelines} correlation pipelines in one worker), standalone eshu-api reading Postgres and Neo4j directly, standalone eshu-mcp, standalone eshu-cli, and the ${siteFacts.consolePages}-page Console UI. All ${siteFacts.optionalStandaloneCollectors} optional standalone collectors plus ${siteFacts.experimentalCollectors} experimental Cloudflare collector stay off until enabled.`,
+    detail: `Deploy via Docker Compose or Helm from eshu-deploy: core intake and reducer (running all ${siteFacts.correlationPipelines} correlation pipelines in one worker), standalone eshu-api reading Postgres and Neo4j directly, standalone eshu-mcp, standalone eshu-cli, and the ${siteFacts.consoleWorkspaces}-workspace Console UI (Atlas (/), Services (/services), Repositories (/repositories), Security (/security), Infra (/infra), System (/system)). All ${siteFacts.optionalStandaloneCollectors} optional standalone collectors plus ${siteFacts.experimentalCollectors} experimental Cloudflare collector stay off until enabled.`,
   },
   {
     title: "Rebuildable graph from durable Postgres facts",
@@ -155,7 +155,7 @@ export const opsFacts: readonly OpsFact[] = [
   {
     title: "Built for 3 AM operations",
     detail:
-      "Exposes /healthz, /readyz, indexing-completeness status, Prometheus /metrics, OpenTelemetry traces, Freshness Causality diagnostics, and safe dead-letter replay inside the Console Operations Live Board.",
+      "Exposes /healthz, /readyz, indexing-completeness status, Prometheus /metrics, OpenTelemetry traces, Freshness Causality diagnostics, and safe dead-letter replay inside the Console System workspace (/system).",
   },
   {
     title: "Air-gapped & privacy-first friendly",
