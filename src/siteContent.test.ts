@@ -114,14 +114,18 @@ describe("siteContent", () => {
       "22 langs",
       "22 source languages",
       "One core stack",
-      "golden-corpus",
-      "golden corpus",
-      "B-7",
-      "B-12",
-      "Ifá",
-      "Odù",
     ]) {
       expect(combined, `stale reference found: ${stale}`).not.toContain(stale);
+    }
+
+    const normalized = combined.normalize("NFC");
+    for (const pattern of [
+      /golden[\s_-]+corpus/iu,
+      /(?<![\p{L}\p{N}])b-(?:7|12)(?![\p{L}\p{N}])/iu,
+      /(?<![\p{L}\p{N}])if[áa](?![\p{L}\p{N}])/iu,
+      /(?<![\p{L}\p{N}])od[ùu](?![\p{L}\p{N}])/iu,
+    ]) {
+      expect(normalized, `legacy code pattern matched: ${pattern}`).not.toMatch(pattern);
     }
   });
 
