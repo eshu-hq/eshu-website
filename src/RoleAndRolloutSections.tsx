@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Server, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Server, Users } from "lucide-react";
 import { useState } from "react";
 
 import { siteContent } from "./siteContent";
@@ -112,6 +112,12 @@ export function RolloutAndOpsSection(): React.JSX.Element {
                 <li key={unlock}>{unlock}</li>
               ))}
             </ul>
+            {item.docLink ? (
+              <a className="surface-doc-link rollout-doc-link" href={item.docLink.href}>
+                {item.docLink.label}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            ) : null}
           </article>
         ))}
       </div>

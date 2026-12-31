@@ -183,6 +183,12 @@ export function App(): React.JSX.Element {
                   <span className="principle-index">0{idx + 1}</span>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
+                  {item.docLink ? (
+                    <a className="surface-doc-link principle-doc-link" href={item.docLink.href}>
+                      {item.docLink.label}
+                      <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ) : null}
                 </article>
               ))}
             </div>

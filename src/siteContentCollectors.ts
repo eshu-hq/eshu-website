@@ -37,9 +37,10 @@ export const collectorCategories: readonly ("All" | CollectorCategory)[] = [
 ];
 
 /**
- * All tracked intake and collector lanes in surface-inventory.generated.json:
- * built-in Git/IaC and platform intake lanes plus 19 optional standalone
- * collectors and 1 experimental Cloudflare collector (off by default).
+ * All tracked intake and collector lanes: 23 collectors (1 core Git + 21 optional
+ * including document_import and media_import + 1 experimental Cloudflare, off by
+ * default) plus 3 platform intake/semantic lanes (scanner_worker, webhook,
+ * semantic_extraction).
  */
 export const collectors: readonly CollectorItem[] = [
   {
@@ -111,7 +112,7 @@ export const collectors: readonly CollectorItem[] = [
     category: "Cloud & IaC",
     readiness: "partial",
     summary:
-      "Read-only account inventory, IAM/S3/RDS/EC2/security-group posture, and runtime drift across 130+ AWS scanners.",
+      "Read-only account inventory, IAM/S3/RDS/EC2/security-group posture, and runtime drift across 30 live AWS services (128 service modules).",
   },
   {
     name: "Terraform State",
@@ -194,6 +195,24 @@ export const collectors: readonly CollectorItem[] = [
     readiness: "partial",
     summary:
       "Collects spaces, page trees, sections, links, and claim candidates for documentation truth checks.",
+  },
+  {
+    name: "Document Import (OCR)",
+    lane: "document_import",
+    category: "Delivery & Docs",
+    readiness: "gated",
+    summary:
+      "Runs offline pinned Tesseract OCR over reviewed document images inside the component-extension host to emit documentation facts.",
+    privacyNote: "Offline OCR — secrets & PII redacted before emission",
+  },
+  {
+    name: "Media Import (Audio)",
+    lane: "media_import",
+    category: "Delivery & Docs",
+    readiness: "gated",
+    summary:
+      "Transcribes reviewed local WAV audio into timestamped documentation facts with a pinned whisper.cpp engine inside the component-extension host.",
+    privacyNote: "Offline transcription — sensitive segments withheld before emission",
   },
   {
     name: "Grafana Tempo",

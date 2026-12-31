@@ -234,17 +234,17 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     label: "3. Connect MCP (hosted or local SQLite)",
     badge: "Claude · Cursor · VS Code · Codex",
     prerequisites:
-      "Requires standalone eshu-cli (v0.2.3+) for hosted MCP setup, or core eshu (built from source) for zero-Docker local SQLite stdio",
+      "Requires standalone eshu-cli (v0.2.3+) for hosted MCP setup, or standalone eshu-local (v0.1.0) for zero-Docker local SQLite stdio",
     description:
-      "Write a client config for a running Compose or hosted Eshu stack over Streamable HTTP, or wire a single checkout over zero-Docker local SQLite stdio.",
+      "Write a client config for a running Compose or hosted Eshu stack over Streamable HTTP, or wire a single checkout over zero-Docker local SQLite stdio via standalone eshu-local.",
     commands: [
       "# Connect to a running Docker Compose or hosted Eshu stack (Streamable HTTP):",
       "eshu mcp setup --hosted --platform claude --auth shared-key --write    # or cursor, vscode, codex",
-      "# Or wire zero-Docker local SQLite stdio MCP for one repo (requires core eshu):",
+      "# Or wire zero-Docker local SQLite stdio MCP for one repo via standalone eshu-local (v0.1.0):",
       "eshu local hooks install && eshu local hooks snippet --client claude",
       `# Optional: set ESHU_MCP_TOOL_SURFACE=router on the MCP server to collapse ${siteFacts.mcpToolsRegistered} tools to find_tool + call_tool + batch_call_tools`,
       '# Open your repo, restart your IDE, and ask: "Use Eshu to trace this service"',
     ],
-    note: "Compose and hosted deployments serve Streamable HTTP at POST /mcp with shared-key, scoped-token, or OIDC auth. Local SQLite stdio runs directly on one checkout without Docker or Neo4j.",
+    note: "Compose and hosted deployments serve Streamable HTTP at POST /mcp with shared-key, scoped-token, or OIDC auth. Standalone eshu-local (v0.1.0) provides local SQLite stdio directly on one checkout without Docker or Neo4j.",
   },
 ];

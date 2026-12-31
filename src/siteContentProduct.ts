@@ -1,4 +1,5 @@
 import { siteFacts } from "./siteContentFacts";
+import { auditLogSchemaDocHref, rbacDocHref, securityBoundaryDocHref } from "./siteContentLinks";
 import type {
   CapabilityTab,
   MetricStat,
@@ -37,7 +38,7 @@ export const metrics: readonly MetricStat[] = [
   {
     value: String(siteFacts.optionalStandaloneCollectors),
     label: "Optional collectors",
-    detail: `+ ${siteFacts.experimentalCollectors} experimental Cloudflare & built-in Git/IaC`,
+    detail: `${siteFacts.totalCollectors} total: ${siteFacts.coreCollectors} core Git + ${siteFacts.optionalStandaloneCollectors} optional + ${siteFacts.experimentalCollectors} experimental Cloudflare`,
   },
 ];
 
@@ -90,9 +91,9 @@ export const capabilityTabs: readonly CapabilityTab[] = [
       },
       {
         title: "Multi-language vulnerability reachability",
-        tag: "Go GA · Value-flow opt-in",
+        tag: "Go supported · Value-flow opt-in",
         description:
-          "Go reachability via govulncheck (GA), value-flow taint reachability for Python, TypeScript, and JavaScript (opt-in via ESHU_EMIT_DATAFLOW), and bounded JVM reachability (preview).",
+          "Go reachability via govulncheck (Supported), value-flow taint reachability for Python, TypeScript, and JavaScript (opt-in via ESHU_EMIT_DATAFLOW), and bounded JVM reachability (preview).",
       },
       {
         title: "CI-ready standalone scanner (SARIF & VEX)",
@@ -123,15 +124,15 @@ export const capabilityTabs: readonly CapabilityTab[] = [
       },
       {
         title: "Secrets & IAM posture intelligence",
-        tag: "GA",
+        tag: "Default-on",
         description:
           "Surface hardcoded secrets in code, workload-to-secret access paths, IAM trust and privilege-escalation chains, and explicit posture gaps with source citations.",
       },
       {
         title: "AWS cloud posture materialization",
-        tag: "130+ scanners",
+        tag: "30 live AWS services",
         description:
-          "Materialize S3 internet exposure and external principal grants, RDS posture, EC2 internet exposure and EBS/KMS posture, security-group CIDR reachability, and SSM host inventory.",
+          "Materialize S3 internet exposure and external principal grants, RDS posture, EC2 internet exposure and EBS/KMS posture, security-group CIDR reachability, and SSM host inventory across 30 live-collected AWS services (128 AWS service modules).",
       },
       {
         title: "HashiCorp Vault posture (metadata-only)",
@@ -245,8 +246,8 @@ export const capabilityTabs: readonly CapabilityTab[] = [
 export const pipeline: readonly PipelineStep[] = [
   {
     step: "01",
-    label: "Built-in Git/IaC & optional collectors",
-    detail: `Built-in Git/IaC intake plus ${siteFacts.optionalStandaloneCollectors} optional standalone collectors and ${siteFacts.experimentalCollectors} experimental Cloudflare collector across registries, cloud APIs, CI/CD, incidents, and observability metadata.`,
+    label: `${siteFacts.totalCollectors} read-only collectors`,
+    detail: `${siteFacts.coreCollectors} core Git/IaC collector plus ${siteFacts.optionalStandaloneCollectors} optional collectors and ${siteFacts.experimentalCollectors} experimental Cloudflare collector across registries, cloud APIs, CI/CD, incidents, docs, and observability metadata.`,
   },
   {
     step: "02",
@@ -296,6 +297,11 @@ export const surfaces: readonly SurfaceItem[] = [
       "Atlas (/), Services (/services) & Repositories (/repositories) for graph, service, and code exploration",
       "Security (/security), Infra (/infra) & System (/system) for findings, cloud/IaC drift, and operations",
       "Built-in OIDC, SAML, GitHub SSO, TOTP MFA, RBAC roles, scoped tokens & audit logs",
+    ],
+    docLinks: [
+      { label: "Security & data boundary", href: securityBoundaryDocHref },
+      { label: "RBAC & permissions", href: rbacDocHref },
+      { label: "Audit log schema", href: auditLogSchemaDocHref },
     ],
   },
   {
@@ -353,5 +359,6 @@ export const principles: readonly PrincipleItem[] = [
   {
     title: "MIT-licensed & self-hosted",
     description: `Run locally on a laptop or deploy to Kubernetes via eshu-deploy with zero outbound vendor telemetry. Enterprise SSO, RBAC, audit logs, and all ${siteFacts.verifiedCapabilities} verified capabilities ship in open source.`,
+    docLink: { label: "Security & data boundary", href: securityBoundaryDocHref },
   },
 ];

@@ -116,8 +116,10 @@ export function CollectorEcosystemSection(): React.JSX.Element {
       <div className="section-heading section-heading--split">
         <div>
           <span className="section-kicker">
+            {siteContent.facts.totalCollectors} read-only collectors (
+            {siteContent.facts.coreCollectors} core Git +{" "}
             {siteContent.facts.optionalStandaloneCollectors} optional +{" "}
-            {siteContent.facts.experimentalCollectors} experimental collectors · built-in Git/IaC ·{" "}
+            {siteContent.facts.experimentalCollectors} experimental Cloudflare) ·{" "}
             {siteContent.facts.productRepos} product repos ({siteContent.facts.orgRepos} public org
             repos)
           </span>
@@ -370,6 +372,16 @@ export function SurfacesSection(): React.JSX.Element {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
+            {consoleSurface.docLinks ? (
+              <div className="surface-doc-links" aria-label="Security and governance references">
+                {consoleSurface.docLinks.map((link) => (
+                  <a className="surface-doc-link" key={link.label} href={link.href}>
+                    {link.label}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </article>
         ) : null}
 

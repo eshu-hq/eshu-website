@@ -49,6 +49,7 @@ export interface RolloutPhase {
   readonly title: string;
   readonly requirements: string;
   readonly unlocks: readonly string[];
+  readonly docLink?: NavItem;
 }
 
 /** Day-2 operational reassurance card for sysadmins and operators. */
@@ -123,12 +124,14 @@ export interface SurfaceItem {
   readonly metric: string;
   readonly description: string;
   readonly bullets: readonly string[];
+  readonly docLinks?: readonly NavItem[];
 }
 
 /** Calm, factual engineering principle explaining why Eshu behaves as it does. */
 export interface PrincipleItem {
   readonly title: string;
   readonly description: string;
+  readonly docLink?: NavItem;
 }
 
 /** One runnable local or deployed quickstart path. */

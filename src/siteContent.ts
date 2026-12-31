@@ -3,6 +3,7 @@ import { commandDemos, demoTrace, heroTraces, quickstartTabs } from "./siteConte
 import { siteFacts } from "./siteContentFacts";
 import {
   architectureDocHref,
+  auditLogSchemaDocHref,
   demoDocHref,
   deployHref,
   docsHref,
@@ -11,9 +12,11 @@ import {
   licenseHref,
   mcpDocHref,
   orgHref,
+  rbacDocHref,
   readinessDocHref,
   replatformingDemoHref,
   repositoriesHref,
+  securityBoundaryDocHref,
   securityHref,
   supplyChainDemoHref,
   telemetryDocHref,
@@ -64,6 +67,9 @@ export const siteContent = {
     repositories: repositoriesHref,
     readiness: readinessDocHref,
     telemetry: telemetryDocHref,
+    securityBoundary: securityBoundaryDocHref,
+    rbac: rbacDocHref,
+    auditLogSchema: auditLogSchemaDocHref,
   },
   hero: {
     eyebrow: "MIT-licensed · Self-hosted · Zero vendor telemetry",
@@ -74,7 +80,7 @@ export const siteContent = {
     primaryCta: { label: "Try it locally", href: "#try-it" },
     secondaryCta: { label: "Read the docs", href: docsHref },
     footnote:
-      "Useful on Day 1 with Git repos alone · Works with Claude Code, Cursor, VS Code, Codex & any MCP client",
+      "Early 0.x software (pre-1.0; pin versions) · Useful on Day 1 with Git repos alone · Works with Claude Code, Cursor, VS Code, Codex & any MCP client",
   },
   metrics,
   demoTrace,
@@ -105,6 +111,9 @@ export const siteContent = {
         { label: "First Successful Run", href: firstRunDocHref },
         { label: "Connect MCP", href: mcpDocHref },
         { label: "Architecture", href: architectureDocHref },
+        { label: "Security & Data Boundary", href: securityBoundaryDocHref },
+        { label: "RBAC & Permissions", href: rbacDocHref },
+        { label: "Audit Log Schema", href: auditLogSchemaDocHref },
         { label: "Telemetry Reference", href: telemetryDocHref },
       ],
     },

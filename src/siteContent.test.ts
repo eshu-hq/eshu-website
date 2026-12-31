@@ -85,6 +85,12 @@ describe("siteContent", () => {
       "173 MCP",
       "147 MCP tools",
       "147 tools",
+      "228 read-only MCP",
+      "224 in production",
+      "19 optional",
+      "130+ scanners",
+      "130+ AWS scanners",
+      "Air-gapped & privacy-first friendly",
       "42 Console",
       "42-page Console",
       "42 product & admin pages",
@@ -196,6 +202,10 @@ describe("siteContent", () => {
     expect(facts.programmingLanguages).toBe(snapshot.programmingLanguages);
     expect(facts.optionalStandaloneCollectors).toBe(snapshot.optionalStandaloneCollectors);
     expect(facts.experimentalCollectors).toBe(snapshot.experimentalCollectors);
+    expect(facts.totalCollectors).toBe(
+      facts.coreCollectors + facts.optionalStandaloneCollectors + facts.experimentalCollectors,
+    );
+    expect(facts.totalCollectors).toBe(23);
     expect(facts.productRepos).toBe(snapshot.productRepos);
     expect(facts.productRepos).toBe(40);
     expect(facts.orgRepos).toBe(snapshot.orgRepos);
@@ -239,6 +249,16 @@ describe("siteContent", () => {
     expect(cloudflare).toMatchObject({
       category: "Cloud & IaC",
       lane: "cloudflare",
+      readiness: "gated",
+    });
+    expect(siteContent.collectors.find((c) => c.lane === "document_import")).toMatchObject({
+      category: "Delivery & Docs",
+      lane: "document_import",
+      readiness: "gated",
+    });
+    expect(siteContent.collectors.find((c) => c.lane === "media_import")).toMatchObject({
+      category: "Delivery & Docs",
+      lane: "media_import",
       readiness: "gated",
     });
 
@@ -349,17 +369,38 @@ describe("siteContent", () => {
     expect(deployCommands).toContain("docker compose -f compose/docker-compose.yaml up -d");
 
     const mcpTab = siteContent.quickstartTabs[2];
-    expect(mcpTab.prerequisites).toContain("core eshu");
+    expect(mcpTab.prerequisites).toContain("eshu-local");
+    expect(mcpTab.prerequisites).not.toContain("core eshu");
     const mcpCommands = mcpTab.commands.join("\n");
     expect(mcpCommands).toContain(
       "eshu mcp setup --hosted --platform claude --auth shared-key --write",
     );
     expect(mcpCommands).toContain("eshu local hooks install");
     expect(mcpCommands).toContain("eshu local hooks snippet");
+    expect(mcpCommands).not.toContain("requires core eshu");
     expect(mcpCommands).not.toContain("eshu local mcp --worktree");
     expect(mcpCommands).toContain("ESHU_MCP_TOOL_SURFACE=router");
     expect(mcpCommands).not.toContain("export ESHU_MCP_TOOL_SURFACE=router");
     expect(mcpCommands).not.toContain("install-local-binaries.sh");
+  });
+
+  it("enforces pre-launch messaging guardrails (0.x maturity, no raw GA tags, verified AWS scope, security links)", () => {
+    expect(siteContent.hero.footnote).toMatch(/0\.x.*pre-1\.0/i);
+
+    for (const tab of siteContent.capabilityTabs) {
+      for (const highlight of tab.highlights) {
+        expect(highlight.tag ?? "").not.toMatch(/\bGA\b/);
+        expect(highlight.description).not.toMatch(/\bGA\b/);
+      }
+    }
+
+    const serialized = JSON.stringify(siteContent);
+    expect(serialized).toContain("30 live AWS services");
+    expect(serialized).toContain("128");
+    expect(serialized).toContain("Offline-capable & zero vendor telemetry");
+    expect(serialized).toContain("https://docs.geteshu.com/operate/security-and-data-boundary/");
+    expect(serialized).toContain("https://docs.geteshu.com/operate/rbac-and-permissions/");
+    expect(serialized).toContain("https://docs.geteshu.com/operate/audit-log-schema/");
   });
 
   it("tracks every upstream eshu-hq/eshu blob link in siteContentLinks against the pinned metadata snapshot", () => {
