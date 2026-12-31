@@ -47,7 +47,7 @@ Screenshots and `marketing-review.json` are written to the gitignored
 
 ## Platform Metadata Snapshot Sync
 
-To keep this repository decoupled from the main `eshu-hq/eshu` monorepo while
+To keep this repository decoupled from the `eshu-hq/eshu` core repository while
 preventing count drift between marketing copy and shipped capabilities,
 [`src/data/eshu-metadata.snapshot.json`](src/data/eshu-metadata.snapshot.json)
 pins the verified platform counts, collector lanes, user-facing `eshu-cli`

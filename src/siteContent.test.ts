@@ -117,6 +117,27 @@ describe("siteContent", () => {
     ]) {
       expect(combined, `stale reference found: ${stale}`).not.toContain(stale);
     }
+
+    const collectStrings = (value: unknown): string[] => {
+      if (typeof value === "string") return [value];
+      if (Array.isArray(value)) return value.flatMap(collectStrings);
+      if (value && typeof value === "object") {
+        return Object.values(value).flatMap(collectStrings);
+      }
+      return [];
+    };
+    const normalized =
+      `${indexHtml}\n${collectStrings(siteContent).join("\n")}\n${platformSections}`.normalize(
+        "NFC",
+      );
+    for (const pattern of [
+      /golden[\s_-]+corpus/iu,
+      /(?<![\p{L}\p{N}])b-(?:7|12)(?![\p{L}\p{N}])/iu,
+      /(?<![\p{L}\p{N}])if[áa](?![\p{L}\p{N}])/iu,
+      /(?<![\p{L}\p{N}])od[ùu](?![\p{L}\p{N}])/iu,
+    ]) {
+      expect(normalized, `legacy code pattern matched: ${pattern}`).not.toMatch(pattern);
+    }
   });
 
   it("does not include named vendor comparisons", () => {

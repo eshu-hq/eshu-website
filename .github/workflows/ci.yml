@@ -17,6 +17,12 @@ permissions:
   contents: read
 
 jobs:
+  public-hygiene:
+    name: Public-surface hygiene
+    permissions:
+      contents: read
+    uses: eshu-hq/.github/.github/workflows/public-hygiene.yml@343f038577d14aee2ea588ee4b85827cc0467a9c
+
   build-and-test:
     name: Typecheck, test, and build
     timeout-minutes: 15
@@ -151,7 +157,7 @@ jobs:
 
   deploy-cloudflare-pages:
     name: Deploy to Cloudflare Pages
-    needs: [build-and-test, lint-and-format, audit, marketing-review]
+    needs: [build-and-test, lint-and-format, audit, marketing-review, public-hygiene]
     if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' && vars.ESHU_CLOUDFLARE_PAGES_ENABLED == 'true' }}
     timeout-minutes: 10
     runs-on: ubuntu-24.04
