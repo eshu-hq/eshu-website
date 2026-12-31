@@ -1,4 +1,5 @@
 import { siteFacts } from "./siteContentFacts";
+import { securityBoundaryDocHref } from "./siteContentLinks";
 import type { OpsFact, RoleScenario, RolloutPhase } from "./siteContentTypes";
 
 /** Real-world prompts & evidence answers across six organizational roles. */
@@ -126,6 +127,7 @@ export const rolloutPhases: readonly RolloutPhase[] = [
       "Standalone CI vulnerability scans (eshu vuln-scan repo --export sarif|vex)",
       "OIDC, SAML, GitHub SSO, TOTP MFA, scoped tokens & audit logs (all MIT)",
     ],
+    docLink: { label: "Security & data boundary", href: securityBoundaryDocHref },
   },
   {
     phase: "Month 1",
@@ -145,7 +147,7 @@ export const rolloutPhases: readonly RolloutPhase[] = [
 export const opsFacts: readonly OpsFact[] = [
   {
     title: "Decoupled services, deployed together via eshu-deploy",
-    detail: `Deploy via Docker Compose or Helm from eshu-deploy: core intake and reducer (running all ${siteFacts.correlationPipelines} correlation pipelines in one worker), standalone eshu-api reading Postgres and Neo4j directly, standalone eshu-mcp, standalone eshu-cli, and the ${siteFacts.consoleWorkspaces}-workspace Console UI (Atlas (/), Services (/services), Repositories (/repositories), Security (/security), Infra (/infra), System (/system)). All ${siteFacts.optionalStandaloneCollectors} optional standalone collectors plus ${siteFacts.experimentalCollectors} experimental Cloudflare collector stay off until enabled.`,
+    detail: `Deploy via Docker Compose or Helm from eshu-deploy: core intake and reducer (running all ${siteFacts.correlationPipelines} correlation pipelines in one worker), standalone eshu-api reading Postgres and Neo4j directly, standalone eshu-mcp, standalone eshu-cli, and the ${siteFacts.consoleWorkspaces}-workspace Console UI (Atlas (/), Services (/services), Repositories (/repositories), Security (/security), Infra (/infra), System (/system)). All ${siteFacts.optionalStandaloneCollectors} optional collectors plus ${siteFacts.experimentalCollectors} experimental Cloudflare collector stay off until enabled (${siteFacts.totalCollectors} collectors total including ${siteFacts.coreCollectors} core Git).`,
   },
   {
     title: "Rebuildable graph from durable Postgres facts",
@@ -158,7 +160,7 @@ export const opsFacts: readonly OpsFact[] = [
       "Exposes /healthz, /readyz, indexing-completeness status, Prometheus /metrics, OpenTelemetry traces, Freshness Causality diagnostics, and safe dead-letter replay inside the Console System workspace (/system).",
   },
   {
-    title: "Air-gapped & privacy-first friendly",
+    title: "Offline-capable & zero vendor telemetry",
     detail:
       "Zero outbound vendor telemetry, vendored offline EOL snapshots, redacted Terraform state, and metadata-only observability & Vault collectors so raw logs, spans, metrics, and secrets never leave their source systems.",
   },

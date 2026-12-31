@@ -10,7 +10,7 @@ export const deployHref = "https://github.com/eshu-hq/eshu-deploy";
 /** Public documentation root (live docs site). */
 export const docsHref = "https://docs.geteshu.com/";
 
-/** Repository map covering core, satellites, workers, and 19 optional + 1 experimental collectors. */
+/** Repository map covering core, satellites, workers, and 23 collectors (1 core Git + 21 optional + 1 experimental Cloudflare). */
 export const repositoriesHref = "https://github.com/eshu-hq/eshu/blob/main/REPOSITORIES.md";
 
 /** Demo mode guide (zero-credential synthetic organization). */
@@ -43,6 +43,15 @@ export const supplyChainDemoHref =
 /** Public AWS-to-Azure re-platforming demo runbook. */
 export const replatformingDemoHref =
   "https://github.com/eshu-hq/eshu/blob/main/docs/public/guides/replatforming-runbook.md";
+
+/** Security and data boundary brief (data residency, read-only boundaries, SSO/RBAC/audit). */
+export const securityBoundaryDocHref = `${docsHref}operate/security-and-data-boundary/`;
+
+/** RBAC and permission model reference. */
+export const rbacDocHref = `${docsHref}operate/rbac-and-permissions/`;
+
+/** Audit log schema and SIEM export reference. */
+export const auditLogSchemaDocHref = `${docsHref}operate/audit-log-schema/`;
 
 /** Security policy. */
 export const securityHref = "https://github.com/eshu-hq/eshu/blob/main/SECURITY.md";

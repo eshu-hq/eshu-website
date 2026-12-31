@@ -208,6 +208,37 @@
   padding-left: 16px;
 }
 
+.surface-doc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+}
+
+.surface-doc-link {
+  align-items: center;
+  color: var(--teal);
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 650;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.surface-doc-link:hover {
+  text-decoration: underline;
+}
+
+.surface-doc-link svg {
+  height: 13px;
+  width: 13px;
+}
+
+.rollout-doc-link,
+.principle-doc-link {
+  margin-top: 10px;
+}
+
 /* MCP Router visual inside Bento card */
 .bento-mini-visual {
   background: var(--code-bg);
