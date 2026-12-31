@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Marketing-site browser review gate (issue #3330).
+// Marketing-site browser review gate.
 //
 // This is a LOCAL, repeatable browser-level review of the ROOT Vite marketing
 // site (the site that builds to `site-dist` and is published by Cloudflare

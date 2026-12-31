@@ -1,5 +1,5 @@
 // Reusable, DOM-agnostic evaluation logic for the marketing-site browser
-// review gate (issue #3330).
+// review gate.
 //
 // The Playwright script in `scripts/marketing-review.mjs` collects observed
 // facts from the rendered ROOT marketing site (anchors, CTAs, links, headings,

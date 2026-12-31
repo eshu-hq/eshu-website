@@ -114,6 +114,12 @@ describe("siteContent", () => {
       "22 langs",
       "22 source languages",
       "One core stack",
+      "golden-corpus",
+      "golden corpus",
+      "B-7",
+      "B-12",
+      "Ifá",
+      "Odù",
     ]) {
       expect(combined, `stale reference found: ${stale}`).not.toContain(stale);
     }

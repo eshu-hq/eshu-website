@@ -109,7 +109,7 @@ export const commandDemos: readonly CommandDemo[] = [
     command: "eshu demo up",
     surface: "CLI",
     summary:
-      "Boot a zero-credential Eshu stack seeded with the golden-corpus synthetic organization and wait until indexing settles.",
+      "Boot a zero-credential Eshu stack seeded with Eshu's synthetic sample organization and wait until indexing settles.",
     output: [
       "Stack: eshu-demo (isolated Compose project, ephemeral auth key)",
       "Readiness: healthy + indexed + queue drained to 0",
@@ -199,7 +199,7 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     prerequisites:
       "Requires Docker with Compose v2 and curl (downloads prebuilt eshu-cli, no Go toolchain needed)",
     description:
-      "Spin up an isolated synthetic organization seeded from Eshu's golden corpus. No cloud keys, Git tokens, or external credentials required.",
+      "Spin up an isolated synthetic organization seeded with sample repositories, infrastructure, and security fixtures. No cloud keys, Git tokens, or external credentials required.",
     commands: [
       "curl -fsSL https://raw.githubusercontent.com/eshu-hq/eshu/main/scripts/install.sh | ESHU_VERSION=v0.2.3 sh",
       'export PATH="$HOME/.local/bin:$PATH"',
