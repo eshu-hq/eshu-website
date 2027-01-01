@@ -199,9 +199,9 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     prerequisites:
       "Requires a local git repository (macOS or Linux; no Docker, Postgres, or Neo4j required)",
     description:
-      "Download the signed eshu-local v0.1.0 binary (or build from source), index any git repository into an embedded SQLite code graph in seconds, query exact dead code from the CLI, and serve stdio MCP to your coding agent.",
+      "Download the eshu-local (v0.1.0) release binary (or build from source), index any git repository into an embedded SQLite code graph in seconds, query exact dead code from the CLI, and serve stdio MCP to your coding agent.",
     commands: [
-      "# Download signed eshu-local v0.1.0 binary from https://github.com/eshu-hq/eshu-local/releases/tag/v0.1.0",
+      "# Download the eshu-local release binary from https://github.com/eshu-hq/eshu-local/releases",
       "# Then run from inside any local git repository:",
       "eshu-local index                      # Index this worktree into local SQLite",
       "eshu-local dead-code                  # Query exact dead code from the CLI",
@@ -236,7 +236,7 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     label: "3. Full stack (eshu-deploy)",
     badge: "Postgres + Neo4j · Compose & Helm",
     prerequisites:
-      "Requires Docker Compose or Kubernetes + Helm (chart 0.6.1), plus standalone eshu-cli (v0.2.3+) for eshu first-run (pulls prebuilt GHCR images: eshu 0.1.1, eshu-api 0.7.0, eshu-mcp 0.3.2)",
+      "Requires Docker Compose or Kubernetes + Helm, plus standalone eshu-cli (v0.2.3+) for eshu first-run (pulls prebuilt GHCR images pinned in eshu-deploy, no Go toolchain needed)",
     description: `Step up from single-repo local mode to the org-scale stack: standalone eshu-api, standalone eshu-mcp, core intake & reducer, the ${siteFacts.consoleWorkspaces}-workspace Console UI, Postgres, and Neo4j.`,
     commands: [
       "git clone https://github.com/eshu-hq/eshu-deploy.git && cd eshu-deploy",
