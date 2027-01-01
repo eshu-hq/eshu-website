@@ -10,6 +10,7 @@ import {
   firstRunDocHref,
   githubHref,
   licenseHref,
+  localHref,
   mcpDocHref,
   orgHref,
   rbacDocHref,
@@ -63,6 +64,7 @@ export const siteContent = {
     github: githubHref,
     org: orgHref,
     deploy: deployHref,
+    local: localHref,
     docs: docsHref,
     repositories: repositoriesHref,
     readiness: readinessDocHref,
@@ -76,11 +78,11 @@ export const siteContent = {
     heading: "Your organizational knowledge base, backed by evidence.",
     description:
       "Eshu links your repositories, dependencies, SBOMs, Terraform, cloud accounts, and incidents into a self-hosted graph. Engineers, security teams, and AI assistants query the same facts with source citations attached. When evidence is missing, Eshu says so.",
-    copyCommand: "eshu demo up",
+    copyCommand: "eshu-local index && eshu-local dead-code",
     primaryCta: { label: "Try it locally", href: "#try-it" },
     secondaryCta: { label: "Read the docs", href: docsHref },
     footnote:
-      "Early 0.x software (pre-1.0; pin versions) · Useful on Day 1 with Git repos alone · Works with Claude Code, Cursor, VS Code, Codex & any MCP client",
+      "Early 0.x software (pre-1.0; pin versions) · 60-second zero-Docker local mode via eshu-local · Scales to org-wide Postgres + Neo4j via eshu-deploy",
   },
   metrics,
   demoTrace,
@@ -100,7 +102,7 @@ export const siteContent = {
   closing: {
     heading: "Run your org's evidence graph on your own infrastructure.",
     description:
-      "Start with a zero-credential demo or Git repos alone on Day 1, connect coding assistants over MCP, and opt into read-only security, cloud, and operations collectors at your own pace.",
+      "Start in 60 seconds with zero-Docker eshu-local on one repository, step up to the org-scale Postgres + Neo4j stack via eshu-deploy, connect coding assistants over MCP, and opt into read-only security, cloud, and operations collectors at your own pace.",
   },
   footer: [
     {
@@ -123,6 +125,7 @@ export const siteContent = {
         { label: "Collector & Reducer Readiness", href: readinessDocHref },
         { label: "Supply-Chain Demo Runbook", href: supplyChainDemoHref },
         { label: "AWS → Azure Re-Platforming Demo", href: replatformingDemoHref },
+        { label: "Local Mode (eshu-local)", href: localHref },
         { label: "Deployment (eshu-deploy)", href: deployHref },
       ],
     },

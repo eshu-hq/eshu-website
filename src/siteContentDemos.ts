@@ -190,16 +190,35 @@ export const commandDemos: readonly CommandDemo[] = [
   },
 ];
 
-/** Three accurate, verified quickstart paths with explicit prerequisites. */
+/** Four accurate, verified quickstart paths from 60-second zero-Docker local mode to org-scale Postgres + Neo4j. */
 export const quickstartTabs: readonly QuickstartTab[] = [
   {
+    id: "local",
+    label: "1. 60-second local mode (eshu-local)",
+    badge: "Zero Docker · 60 seconds",
+    prerequisites:
+      "Requires a local git repository (macOS or Linux; no Docker, Postgres, or Neo4j required)",
+    description:
+      "Download the eshu-local (v0.1.0) release binary (or build from source), index any git repository into an embedded SQLite code graph in seconds, query exact dead code from the CLI, and serve stdio MCP to your coding agent.",
+    commands: [
+      "# Download the eshu-local release binary from https://github.com/eshu-hq/eshu-local/releases",
+      "# Then run from inside any local git repository:",
+      "eshu-local index                      # Index this worktree into local SQLite",
+      "eshu-local dead-code                  # Query exact dead code from the CLI",
+      "eshu-local mcp                        # Serve the graph to coding agents over stdio MCP",
+      "# Optional: keep the index fresh on commit/checkout & print MCP config snippet:",
+      "eshu-local hooks install && eshu-local hooks snippet --client claude",
+    ],
+    note: "Runs completely offline on embedded SQLite with zero containers or background daemons. Ready for cross-repo, IaC, cloud, and team queries? Step up to the org-scale Postgres + Neo4j stack in tabs 2 and 3.",
+  },
+  {
     id: "demo",
-    label: "1. Zero-credential demo",
-    badge: "Fastest evaluation",
+    label: "2. Org-scale demo (Docker)",
+    badge: "Zero credentials",
     prerequisites:
       "Requires Docker with Compose v2 and curl (downloads prebuilt eshu-cli, no Go toolchain needed)",
     description:
-      "Spin up an isolated synthetic organization seeded with sample repositories, infrastructure, and security fixtures. No cloud keys, Git tokens, or external credentials required.",
+      "Spin up an isolated synthetic organization seeded with sample repositories, infrastructure, and security fixtures on the full stack. No cloud keys, Git tokens, or external credentials required.",
     commands: [
       "curl -fsSL https://raw.githubusercontent.com/eshu-hq/eshu/main/scripts/install.sh | ESHU_VERSION=v0.2.3 sh",
       'export PATH="$HOME/.local/bin:$PATH"',
@@ -214,11 +233,11 @@ export const quickstartTabs: readonly QuickstartTab[] = [
   },
   {
     id: "deploy",
-    label: "2. Full stack (eshu-deploy)",
-    badge: "Docker Compose & Helm",
+    label: "3. Full stack (eshu-deploy)",
+    badge: "Postgres + Neo4j · Compose & Helm",
     prerequisites:
-      "Requires Docker Compose or Kubernetes + Helm, plus standalone eshu-cli (v0.2.3+) for eshu first-run (pulls prebuilt GHCR images, no Go toolchain needed)",
-    description: `Run standalone eshu-api, standalone eshu-mcp, core intake & reducer, the ${siteFacts.consoleWorkspaces}-workspace Console UI, Postgres, and Neo4j locally or as a shared team service.`,
+      "Requires Docker Compose or Kubernetes + Helm, plus standalone eshu-cli (v0.2.3+) for eshu first-run (pulls prebuilt GHCR images pinned in eshu-deploy, no Go toolchain needed)",
+    description: `Step up from single-repo local mode to the org-scale stack: standalone eshu-api, standalone eshu-mcp, core intake & reducer, the ${siteFacts.consoleWorkspaces}-workspace Console UI, Postgres, and Neo4j.`,
     commands: [
       "git clone https://github.com/eshu-hq/eshu-deploy.git && cd eshu-deploy",
       'export ESHU_FILESYSTEM_HOST_ROOT="$HOME/src/my-repos"',
@@ -227,21 +246,21 @@ export const quickstartTabs: readonly QuickstartTab[] = [
       "curl -fsS http://localhost:8080/health && curl -fsS http://localhost:8081/healthz",
       "eshu first-run",
     ],
-    note: "Start with Git repositories alone; all external collectors stay off until you opt in via ESHU_COLLECTOR_INSTANCES_JSON.",
+    note: "Neo4j is the sole supported deployed graph backend. Start with Git repositories alone; all external collectors stay off until you opt in via ESHU_COLLECTOR_INSTANCES_JSON.",
   },
   {
     id: "mcp",
-    label: "3. Connect MCP (hosted or local SQLite)",
+    label: "4. Connect MCP (hosted or local)",
     badge: "Claude · Cursor · VS Code · Codex",
     prerequisites:
       "Requires standalone eshu-cli (v0.2.3+) for hosted MCP setup, or standalone eshu-local (v0.1.0) for zero-Docker local SQLite stdio",
     description:
-      "Write a client config for a running Compose or hosted Eshu stack over Streamable HTTP, or wire a single checkout over zero-Docker local SQLite stdio via standalone eshu-local.",
+      "Write a client config for a running Compose or hosted Postgres + Neo4j stack over Streamable HTTP, or wire a single checkout over zero-Docker local SQLite stdio via standalone eshu-local.",
     commands: [
       "# Connect to a running Docker Compose or hosted Eshu stack (Streamable HTTP):",
       "eshu mcp setup --hosted --platform claude --auth shared-key --write    # or cursor, vscode, codex",
       "# Or wire zero-Docker local SQLite stdio MCP for one repo via standalone eshu-local (v0.1.0):",
-      "eshu local hooks install && eshu local hooks snippet --client claude",
+      "eshu-local hooks install && eshu-local hooks snippet --client claude",
       `# Optional: set ESHU_MCP_TOOL_SURFACE=router on the MCP server to collapse ${siteFacts.mcpToolsRegistered} tools to find_tool + call_tool + batch_call_tools`,
       '# Open your repo, restart your IDE, and ask: "Use Eshu to trace this service"',
     ],

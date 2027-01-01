@@ -58,7 +58,7 @@ function readPngDimensions(relativePath: string): { width: number; height: numbe
 describe("siteContent", () => {
   it("exposes accurate launch positioning, primary CTAs, and zero internal links", () => {
     expect(siteContent.hero.heading).toContain("organizational knowledge base");
-    expect(siteContent.hero.copyCommand).toBe("eshu demo up");
+    expect(siteContent.hero.copyCommand).toBe("eshu-local index && eshu-local dead-code");
     expect(siteContent.hero.primaryCta).toEqual({
       label: "Try it locally",
       href: "#try-it",
@@ -356,27 +356,37 @@ describe("siteContent", () => {
     for (const tab of siteContent.quickstartTabs) {
       expect(tab.prerequisites.length).toBeGreaterThan(0);
     }
-    const demoCommands = siteContent.quickstartTabs[0].commands.join("\n");
+    const localTab = siteContent.quickstartTabs[0];
+    expect(localTab.id).toBe("local");
+    expect(localTab.prerequisites).toBe(
+      "Requires a local git repository (macOS or Linux; no Docker, Postgres, or Neo4j required)",
+    );
+    const localCommands = localTab.commands.join("\n");
+    expect(localCommands).toContain("eshu-local index");
+    expect(localCommands).toContain("eshu-local dead-code");
+    expect(localCommands).toContain("eshu-local mcp");
+
+    const demoCommands = siteContent.quickstartTabs[1].commands.join("\n");
     expect(demoCommands).toContain("scripts/install.sh");
     expect(demoCommands).toContain("eshu-deploy");
     expect(demoCommands).toContain("eshu demo up");
 
-    const deployTab = siteContent.quickstartTabs[1];
+    const deployTab = siteContent.quickstartTabs[2];
     expect(deployTab.prerequisites).toContain("eshu-cli");
     const deployCommands = deployTab.commands.join("\n");
     expect(deployCommands).toContain("eshu-deploy");
     expect(deployCommands).toContain("ESHU_API_KEY");
     expect(deployCommands).toContain("docker compose -f compose/docker-compose.yaml up -d");
 
-    const mcpTab = siteContent.quickstartTabs[2];
+    const mcpTab = siteContent.quickstartTabs[3];
     expect(mcpTab.prerequisites).toContain("eshu-local");
     expect(mcpTab.prerequisites).not.toContain("core eshu");
     const mcpCommands = mcpTab.commands.join("\n");
     expect(mcpCommands).toContain(
       "eshu mcp setup --hosted --platform claude --auth shared-key --write",
     );
-    expect(mcpCommands).toContain("eshu local hooks install");
-    expect(mcpCommands).toContain("eshu local hooks snippet");
+    expect(mcpCommands).toContain("eshu-local hooks install");
+    expect(mcpCommands).toContain("eshu-local hooks snippet");
     expect(mcpCommands).not.toContain("requires core eshu");
     expect(mcpCommands).not.toContain("eshu local mcp --worktree");
     expect(mcpCommands).toContain("ESHU_MCP_TOOL_SURFACE=router");

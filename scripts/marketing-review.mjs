@@ -67,6 +67,10 @@ const contract = {
     },
   ],
   askEshuPositioning: ["organizational knowledge base", "eshu demo up", "230"],
+  quickstartLead: {
+    firstTabIncludes: "eshu-local",
+    cardIncludes: ["Zero Docker", "eshu-local index", "eshu-local dead-code", "eshu-local mcp"],
+  },
   maxDomContentLoadedMs: 4000,
 };
 
@@ -182,6 +186,15 @@ async function observeViewport(browser, spec, baseUrl) {
   // Chromium, which is the right signal for "marketing copy did not regress".
   const bodyText = await page.evaluate(() => document.body.textContent ?? "");
 
+  const quickstartFirstTabLabel = await page.evaluate(() => {
+    const firstTab = document.querySelector('#try-it [role="tab"]');
+    return (firstTab?.textContent ?? "").replace(/\s+/g, " ").trim();
+  });
+  const quickstartCardText = await page.evaluate(() => {
+    const card = document.querySelector("#try-it .quickstart-card");
+    return (card?.textContent ?? "").replace(/\s+/g, " ").trim();
+  });
+
   // A decorative image marked aria-hidden="true" or role="presentation" with
   // an empty alt is the correct accessibility pattern and is NOT a violation.
   // Only count images that expose neither real alt text nor a decorative
@@ -245,6 +258,8 @@ async function observeViewport(browser, spec, baseUrl) {
     resolvedAnchorIds,
     ctaLinks,
     bodyText,
+    quickstartFirstTabLabel,
+    quickstartCardText,
     imagesMissingAlt,
     h1Count,
     reachableExternalLinks,

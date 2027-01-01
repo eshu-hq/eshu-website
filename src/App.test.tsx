@@ -52,7 +52,7 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /eshu docs verify docs\/runbook\.md/i }));
     expect(screen.getByText(/Checked claims: 14/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("tab", { name: /2\. Full stack \(eshu-deploy\)/i }));
+    fireEvent.click(screen.getByRole("tab", { name: /3\. Full stack \(eshu-deploy\)/i }));
     expect(
       screen.getByText(/git clone https:\/\/github\.com\/eshu-hq\/eshu-deploy/i),
     ).toBeInTheDocument();
