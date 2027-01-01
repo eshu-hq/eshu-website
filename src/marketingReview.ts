@@ -43,6 +43,15 @@ export interface MarketingReviewContract {
    * the hero copy and must not regress.
    */
   readonly askEshuPositioning: readonly string[];
+  /**
+   * Optional assertions scoped to the `#try-it` quickstart section so the
+   * browser gate proves the quickstart itself leads with the expected tab and
+   * active card copy (not merely a match elsewhere in `bodyText`).
+   */
+  readonly quickstartLead?: {
+    readonly firstTabIncludes: string;
+    readonly cardIncludes: readonly string[];
+  };
   /** Maximum acceptable DOM-content-loaded time per viewport, milliseconds. */
   readonly maxDomContentLoadedMs: number;
 }
@@ -57,6 +66,10 @@ export interface ViewportObservation {
   readonly ctaLinks: readonly { readonly text: string; readonly href: string }[];
   /** Full visible body text, used for positioning substring checks. */
   readonly bodyText: string;
+  /** Text of the first `[role="tab"]` inside `#try-it`, when present. */
+  readonly quickstartFirstTabLabel?: string;
+  /** Text of the active `.quickstart-card` inside `#try-it`, when present. */
+  readonly quickstartCardText?: string;
   /** Count of `<img>` elements rendered without a non-empty `alt`. */
   readonly imagesMissingAlt: number;
   /** Count of `<h1>` elements rendered (a single landmark heading expected). */
@@ -128,6 +141,32 @@ function evaluateViewport(
       severity: present ? "pass" : "fail",
       detail: present ? `positioning present: "${phrase}"` : `positioning missing: "${phrase}"`,
     });
+  }
+
+  if (contract.quickstartLead) {
+    const firstTabLabel = observation.quickstartFirstTabLabel ?? "";
+    const tabMatches = firstTabLabel.includes(contract.quickstartLead.firstTabIncludes);
+    findings.push({
+      viewport,
+      check: "quickstart:first-tab",
+      severity: tabMatches ? "pass" : "fail",
+      detail: tabMatches
+        ? `leading #try-it tab matches "${contract.quickstartLead.firstTabIncludes}" ("${firstTabLabel}")`
+        : `leading #try-it tab "${firstTabLabel}" does not include "${contract.quickstartLead.firstTabIncludes}"`,
+    });
+
+    const cardText = observation.quickstartCardText ?? "";
+    for (const phrase of contract.quickstartLead.cardIncludes) {
+      const present = cardText.includes(phrase);
+      findings.push({
+        viewport,
+        check: `quickstart:card:${phrase}`,
+        severity: present ? "pass" : "fail",
+        detail: present
+          ? `#try-it active card contains "${phrase}"`
+          : `#try-it active card missing "${phrase}"`,
+      });
+    }
   }
 
   findings.push({

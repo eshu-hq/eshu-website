@@ -358,7 +358,9 @@ describe("siteContent", () => {
     }
     const localTab = siteContent.quickstartTabs[0];
     expect(localTab.id).toBe("local");
-    expect(localTab.prerequisites).toContain("no Docker");
+    expect(localTab.prerequisites).toBe(
+      "Requires a local git repository (macOS or Linux; no Docker, Postgres, or Neo4j required)",
+    );
     const localCommands = localTab.commands.join("\n");
     expect(localCommands).toContain("eshu-local index");
     expect(localCommands).toContain("eshu-local dead-code");

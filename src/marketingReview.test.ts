@@ -16,6 +16,10 @@ const contract: MarketingReviewContract = {
     { label: "Read the docs", href: "https://example.test/docs" },
   ],
   askEshuPositioning: ["Ask Eshu", "evidence packets"],
+  quickstartLead: {
+    firstTabIncludes: "eshu-local",
+    cardIncludes: ["Zero Docker", "eshu-local index"],
+  },
   maxDomContentLoadedMs: 4000,
 };
 
@@ -28,6 +32,8 @@ function passingObservation(viewport: "desktop" | "mobile"): ViewportObservation
       { text: "Read the docs", href: "https://example.test/docs" },
     ],
     bodyText: "Ask Eshu returns evidence packets with provenance.",
+    quickstartFirstTabLabel: "1. 60-second local mode (eshu-local)",
+    quickstartCardText: "Zero Docker · 60 seconds eshu-local index eshu-local dead-code",
     imagesMissingAlt: 0,
     h1Count: 1,
     reachableExternalLinks: ["https://example.test/docs"],
@@ -47,9 +53,17 @@ describe("evaluateMarketingReview", () => {
     expect(result.findings.every((finding) => finding.severity === "pass")).toBe(true);
     // Two viewports, each emitting the same number of checks. The fixed
     // checks per viewport are: img-alt, single-h1, external-reachable, and
-    // dom-content-loaded (4 total).
+    // dom-content-loaded (4 total), plus quickstartLead (1 tab + cardIncludes).
+    const quickstartChecks = contract.quickstartLead
+      ? 1 + contract.quickstartLead.cardIncludes.length
+      : 0;
     expect(result.findings).toHaveLength(
-      2 * (contract.anchors.length + contract.ctas.length + contract.askEshuPositioning.length + 4),
+      2 *
+        (contract.anchors.length +
+          contract.ctas.length +
+          contract.askEshuPositioning.length +
+          quickstartChecks +
+          4),
     );
   });
 
@@ -132,5 +146,25 @@ describe("evaluateMarketingReview", () => {
     expect(result.findings.find((item) => item.check === "perf:dom-content-loaded")?.severity).toBe(
       "fail",
     );
+  });
+
+  it("flags quickstart lead regressions even when bodyText still mentions eshu-local", () => {
+    const broken: ViewportObservation = {
+      ...passingObservation("desktop"),
+      bodyText: "Ask Eshu returns evidence packets with eshu-local in the hero.",
+      quickstartFirstTabLabel: "1. Zero-credential demo",
+      quickstartCardText: "Requires Docker with Compose v2 — eshu demo up",
+    };
+    const result = evaluateMarketingReview(contract, [broken]);
+    expect(result.passed).toBe(false);
+    expect(result.findings.find((item) => item.check === "quickstart:first-tab")?.severity).toBe(
+      "fail",
+    );
+    expect(
+      result.findings.find((item) => item.check === "quickstart:card:Zero Docker")?.severity,
+    ).toBe("fail");
+    expect(
+      result.findings.find((item) => item.check === "quickstart:card:eshu-local index")?.severity,
+    ).toBe("fail");
   });
 });
