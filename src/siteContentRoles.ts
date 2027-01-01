@@ -106,13 +106,14 @@ export const roleScenarios: readonly RoleScenario[] = [
 export const rolloutPhases: readonly RolloutPhase[] = [
   {
     phase: "Day 1",
-    timeframe: "15 minutes · Zero cloud credentials",
-    title: "Index your Git repositories",
-    requirements: "Decoupled stack (eshu-deploy Compose/Helm or local CLI) + read-only Git access",
+    timeframe: "60 seconds (local) · 15 min (team stack)",
+    title: "Start local, then index your Git fleet",
+    requirements:
+      "Zero-Docker eshu-local on one repo, or eshu-deploy (Postgres + Neo4j via Compose/Helm) + read-only Git access",
     unlocks: [
-      `Cross-repo code graph across ${siteFacts.programmingLanguages} programming languages + config/IaC, dead code & code divergence`,
-      "IaC & GitOps map (Terraform, Helm, K8s, ArgoCD, Flux, Crossplane, Compose)",
-      "Backstage/OpsLevel/Cortex service catalogs, CODEOWNERS & doc truth checks",
+      "Zero-Docker eshu-local: index one checkout into SQLite, run exact dead-code checks & serve stdio MCP in under 60 seconds",
+      `Org-scale cross-repo code graph across ${siteFacts.programmingLanguages} programming languages + config/IaC, dead code & code divergence`,
+      "IaC & GitOps map (Terraform, Helm, K8s, ArgoCD, Flux, Crossplane, Compose) plus Backstage/OpsLevel/Cortex catalogs & CODEOWNERS",
       `${siteFacts.mcpToolsRegistered} read-only MCP tools (${siteFacts.mcpToolsProductionProfile} in production profile) via standalone eshu-mcp for Claude Code, Cursor, VS Code & Codex`,
     ],
   },

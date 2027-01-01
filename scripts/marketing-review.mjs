@@ -66,7 +66,7 @@ const contract = {
       href: "https://docs.geteshu.com/",
     },
   ],
-  askEshuPositioning: ["organizational knowledge base", "eshu demo up", "230"],
+  askEshuPositioning: ["organizational knowledge base", "eshu-local", "eshu demo up", "230"],
   maxDomContentLoadedMs: 4000,
 };
 

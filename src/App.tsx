@@ -115,7 +115,7 @@ export function App(): React.JSX.Element {
                     ) : (
                       <>
                         <Copy aria-hidden="true" />
-                        Copy demo command
+                        Copy quickstart command
                       </>
                     )}
                   </span>

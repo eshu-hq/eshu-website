@@ -420,9 +420,9 @@ export function QuickstartSection(): React.JSX.Element {
         <span className="section-kicker">Self-hosted quickstart</span>
         <h2 id="try-it-title">Run Eshu on your laptop or cluster</h2>
         <p>
-          Start with a zero-credential synthetic organization via <code>eshu demo up</code>, stand
-          up the full Compose or Helm stack from <code>eshu-deploy</code>, or connect your MCP
-          coding assistant.
+          Start in 60 seconds with zero-Docker local SQLite mode via <code>eshu-local</code>, try a
+          zero-credential org demo via <code>eshu demo up</code>, or deploy the org-scale Postgres +
+          Neo4j stack from <code>eshu-deploy</code>.
         </p>
       </div>
 

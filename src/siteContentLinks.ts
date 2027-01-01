@@ -7,6 +7,9 @@ export const orgHref = "https://github.com/eshu-hq";
 /** Deployment repository holding Helm charts, Docker Compose, and GitOps examples. */
 export const deployHref = "https://github.com/eshu-hq/eshu-deploy";
 
+/** Standalone zero-Docker local SQLite code-graph engine (CLI + stdio MCP). */
+export const localHref = "https://github.com/eshu-hq/eshu-local";
+
 /** Public documentation root (live docs site). */
 export const docsHref = "https://docs.geteshu.com/";
 
