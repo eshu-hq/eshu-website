@@ -187,7 +187,7 @@ export const commandDemos: readonly CommandDemo[] = [
       "  negative-suppression: PASS (missing/stale inputs write 0 graph intents)",
       "  ambiguous-abstention: PASS (colliding targets abstain with index_ambiguous)",
       "  determinism:          PASS (order-independent across shuffled fact inputs)",
-      "  retraction:           PASS (tombstone retracts target edge and properties only)",
+      "  retraction-lifecycle: PASS (tombstone retracts target edge and properties only)",
     ],
   },
   {

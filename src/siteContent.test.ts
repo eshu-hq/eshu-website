@@ -169,6 +169,11 @@ describe("siteContent", () => {
     expect(snapshot._sync.upstreamRepo).toBe("eshu-hq/eshu");
     expect(snapshot._sync.upstreamCommit).toMatch(/^[0-9a-f]{40}$/);
     expect(snapshot._sync.refreshedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(snapshot._sync.refreshNote).not.toContain("post-Wave-3");
+    expect(snapshot._sync.refreshNote).not.toContain("Helm chart 0.6.0");
+    expect(snapshot._sync.refreshNote).toContain("Helm chart 0.6.4");
+    expect(snapshot._sync.refreshNote).toContain("helm-eshu-v0.6.4");
+    expect(snapshot._sync.refreshNote).not.toMatch(/3669f120[^)]*Helm chart 0\.6\.4/);
     expect(new Date(`${snapshot._sync.refreshedAt}T00:00:00Z`).toISOString().slice(0, 10)).toBe(
       snapshot._sync.refreshedAt,
     );
@@ -417,6 +422,19 @@ describe("siteContent", () => {
     expect(serialized).toContain("eshu pack diff");
     expect(serialized).toContain("eshu-registry");
     expect(siteContent.rulePackOverview.pillars).toHaveLength(3);
+
+    const packTestDemo = siteContent.commandDemos.find((demo) => demo.id === "pack-test");
+    expect(packTestDemo).toBeDefined();
+    const packTestOutput = (packTestDemo?.output ?? []).join("\n");
+    expect(packTestOutput).toContain("retraction-lifecycle:");
+    expect(packTestOutput).not.toMatch(/\bretraction:/);
+
+    const sdkSurface = siteContent.surfaces.find((s) => s.title === "Go Collector SDK & Host");
+    expect(sdkSurface).toBeDefined();
+    const sdkBullets = (sdkSurface?.bullets ?? []).join("\n");
+    expect(sdkBullets).toContain("eshu component API reads in eshu-cli");
+    expect(sdkBullets).toContain("eshu-admin component (init, verify, install, grant)");
+    expect(sdkBullets).not.toContain("eshu component (init,");
   });
 
   it("tracks every upstream eshu-hq/eshu blob link in siteContentLinks against the pinned metadata snapshot", () => {
