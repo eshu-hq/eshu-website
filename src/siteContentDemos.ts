@@ -186,7 +186,8 @@ export const commandDemos: readonly CommandDemo[] = [
       "  positive-admission:   PASS (LOGS_TO edge + admission_decision; truth clamped)",
       "  negative-suppression: PASS (missing/stale inputs write 0 graph intents)",
       "  ambiguous-abstention: PASS (colliding targets abstain with index_ambiguous)",
-      "  determinism & retract: PASS (order-independent; tombstone retracts target only)",
+      "  determinism:          PASS (order-independent across shuffled fact inputs)",
+      "  retraction:           PASS (tombstone retracts target edge and properties only)",
     ],
   },
   {

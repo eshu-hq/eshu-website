@@ -337,7 +337,7 @@ export const surfaces: readonly SurfaceItem[] = [
     title: "Go Collector SDK & Host",
     metric: `${siteFacts.productRepos} product repos (${siteFacts.orgRepos} public org repos)`,
     description:
-      "Extend Eshu with out-of-tree Go collectors, declarative correlation-pack/v1 rule packs, and the community registry — all enforced with fail-closed grants.",
+      "Extend Eshu with out-of-tree Go collectors, declarative correlation-pack/v1 rule packs, and the community registry — enforced with fail-closed grants and offline signature checks.",
     bullets: [
       "eshu-sdk Go modules (collector, factschema, rulepack, reducer, registry)",
       "eshu pack (validate, test, diff) & eshu component (init, verify, install, grant)",
