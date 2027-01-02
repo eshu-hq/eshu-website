@@ -120,14 +120,14 @@ export function CollectorEcosystemSection(): React.JSX.Element {
             {siteContent.facts.coreCollectors} core Git +{" "}
             {siteContent.facts.optionalStandaloneCollectors} optional +{" "}
             {siteContent.facts.experimentalCollectors} experimental Cloudflare) ·{" "}
-            {siteContent.facts.productRepos} product repos ({siteContent.facts.orgRepos} public org
-            repos)
+            {siteContent.facts.productRepos} product repos ({siteContent.facts.orgRepos} active
+            public repos)
           </span>
           <h2 id="collectors-title">Read-only collectors, off by default</h2>
           <p>
-            Collectors only observe and emit typed facts into Postgres — only the reducer writes
-            graph truth. Every status badge below is checked automatically against code and proof
-            gates.
+            Collectors only observe and emit typed facts into Postgres — only the reducer (graph
+            correlation worker) writes graph truth. Every status badge below is checked
+            automatically against code and proof gates.
           </p>
         </div>
         <a className="inline-doc-link" href={siteContent.links.readiness}>

@@ -23,6 +23,7 @@ interface EshuMetadataSnapshot {
   mcpToolsRegistered: number;
   mcpToolsProductionProfile: number;
   httpApiRoutes: number;
+  httpApiPaths: number;
   correlationPipelines: number;
   consoleWorkspaces: number;
   programmingLanguages: number;
@@ -85,6 +86,10 @@ describe("siteContent", () => {
       "173 MCP",
       "147 MCP tools",
       "147 tools",
+      "230 read-only MCP",
+      "230 MCP",
+      "226 in production",
+      "226 production",
       "228 read-only MCP",
       "224 in production",
       "19 optional",
@@ -99,7 +104,11 @@ describe("siteContent", () => {
       "47 Console",
       "39 product repos",
       "All 39 Product",
+      "40 product repos",
+      "All 40 Product",
       "40 org)",
+      "46 public org",
+      "46 org repos",
       "29 command families",
       "31 repositories",
       "31 Repositories",
@@ -173,7 +182,10 @@ describe("siteContent", () => {
     expect(snapshot._sync.refreshNote).not.toContain("Helm chart 0.6.0");
     expect(snapshot._sync.refreshNote).toContain("Helm chart 0.6.4");
     expect(snapshot._sync.refreshNote).toContain("helm-eshu-v0.6.4");
-    expect(snapshot._sync.refreshNote).not.toMatch(/3669f120[^)]*Helm chart 0\.6\.4/);
+    const pinPrefix = snapshot._sync.upstreamCommit.slice(0, 8);
+    expect(snapshot._sync.refreshNote).not.toMatch(
+      new RegExp(`${pinPrefix}[^)]*Helm chart 0\\.6\\.4`),
+    );
     expect(new Date(`${snapshot._sync.refreshedAt}T00:00:00Z`).toISOString().slice(0, 10)).toBe(
       snapshot._sync.refreshedAt,
     );
@@ -187,9 +199,14 @@ describe("siteContent", () => {
     const inventoryCollectorLanes = [...snapshot.collectorLanes].sort();
 
     expect(facts.mcpToolsRegistered).toBe(snapshot.mcpToolsRegistered);
+    expect(facts.mcpToolsRegistered).toBe(232);
     expect(facts.mcpToolsProductionProfile).toBe(snapshot.mcpToolsProductionProfile);
+    expect(facts.mcpToolsProductionProfile).toBe(228);
 
     expect(facts.httpApiRoutes).toBe(snapshot.httpApiRoutes);
+    expect(facts.httpApiRoutes).toBe(341);
+    expect(facts.httpApiPaths).toBe(snapshot.httpApiPaths);
+    expect(facts.httpApiPaths).toBe(332);
     expect(facts.correlationPipelines).toBe(snapshot.correlationPipelines);
     expect(facts.consoleWorkspaces).toBe(snapshot.consoleWorkspaces);
     expect(facts.consoleWorkspaces).toBe(6);
@@ -212,9 +229,9 @@ describe("siteContent", () => {
     );
     expect(facts.totalCollectors).toBe(23);
     expect(facts.productRepos).toBe(snapshot.productRepos);
-    expect(facts.productRepos).toBe(40);
+    expect(facts.productRepos).toBe(41);
     expect(facts.orgRepos).toBe(snapshot.orgRepos);
-    expect(facts.orgRepos).toBe(46);
+    expect(facts.orgRepos).toBe(42);
     expect(facts.verifiedCapabilities).toBe(snapshot.verifiedCapabilities);
     expect(facts.cliCommandFamilies).toBe(snapshot.cliCommands.length);
     for (const internalCommand of [
@@ -435,6 +452,101 @@ describe("siteContent", () => {
     expect(sdkBullets).toContain("eshu component API reads in eshu-cli");
     expect(sdkBullets).toContain("eshu-admin component (init, verify, install, grant)");
     expect(sdkBullets).not.toContain("eshu component (init,");
+    expect(sdkBullets).toContain("13 eshu-sdk Go modules");
+  });
+
+  it("guards prelaunch ground truth: dead-code exactness, MCP/API/repo/SDK counts, docs links, and no post-Wave-3 wording", () => {
+    const indexHtml = readRepoFile("index.html");
+    const readme = readRepoFile("README.md");
+    const platformSections = readRepoFile("src/PlatformSections.tsx");
+    const serialized = JSON.stringify(siteContent);
+    const publicCopy = `${indexHtml}\n${serialized}\n${platformSections}\n${readme}`;
+
+    expect(publicCopy).not.toContain("post-Wave-3");
+    expect(readRepoFile("src/data/eshu-metadata.snapshot.json")).not.toContain("post-Wave-3");
+
+    const localTab = siteContent.quickstartTabs[0];
+    const localCopy = `${localTab.description}\n${localTab.commands.join("\n")}\n${localTab.note}`;
+    expect(localCopy).toMatch(/derived/i);
+    expect(localCopy).toContain("--go-typecheck");
+    expect(localCopy).not.toMatch(/query exact dead code/i);
+    expect(siteContent.rolloutPhases[0]?.unlocks.join("\n")).not.toMatch(/exact dead-code/i);
+    expect(siteContent.rolloutPhases[0]?.unlocks.join("\n")).toMatch(/derived/i);
+    expect(siteContent.rolloutPhases[0]?.unlocks.join("\n")).toContain("--go-typecheck");
+
+    expect(serialized).toContain("232");
+    expect(serialized).toContain("228");
+    expect(indexHtml).toContain("232 read-only MCP tools (228 in production profile)");
+    expect(serialized).toContain("341 HTTP API operations (332 paths)");
+    expect(serialized).toContain("41 product repos");
+    expect(serialized).toContain("42 active public");
+    expect(platformSections).toContain("siteContent.facts.productRepos");
+    expect(platformSections).toContain("siteContent.facts.orgRepos");
+    expect(platformSections.replace(/\s+/g, " ")).toContain("active public repos");
+    expect(platformSections).not.toContain("public org");
+    expect(readme).toContain("41 product repos");
+    expect(readme).toContain("42 active public");
+
+    const sdkSurface = siteContent.surfaces.find((s) => s.title === "Go Collector SDK & Host");
+    const sdkBullets = (sdkSurface?.bullets ?? []).join("\n");
+    for (const moduleName of [
+      "apicontract",
+      "collector",
+      "collectorpack",
+      "factschema",
+      "otel",
+      "parsercontract",
+      "reducer",
+      "registry",
+      "rulepack",
+      "runtimecontract",
+      "terraformschema",
+      "wirecontract",
+      "workflowv1",
+    ]) {
+      expect(sdkBullets, `missing SDK module ${moduleName}`).toContain(moduleName);
+    }
+
+    expect(serialized).toContain("graph correlation worker");
+    expect(serialized).toContain("control-flow, data-flow, and taint analysis");
+    expect(platformSections.replace(/\s+/g, " ")).toContain("graph correlation worker");
+
+    const docsHrefs = [
+      siteContent.links.docs,
+      siteLinks.demoDocHref,
+      siteLinks.firstRunDocHref,
+      siteLinks.mcpDocHref,
+      siteLinks.architectureDocHref,
+      siteLinks.readinessDocHref,
+      siteLinks.telemetryDocHref,
+      siteLinks.supplyChainDemoHref,
+      siteLinks.replatformingDemoHref,
+      siteLinks.securityBoundaryDocHref,
+      siteLinks.rbacDocHref,
+      siteLinks.auditLogSchemaDocHref,
+      siteLinks.correlationPackDocHref,
+    ];
+    for (const href of docsHrefs) {
+      expect(href.startsWith("https://docs.geteshu.com/"), href).toBe(true);
+    }
+    expect(siteLinks.demoDocHref).toBe(
+      "https://docs.geteshu.com/getting-started/first-five-questions/",
+    );
+    expect(siteLinks.firstRunDocHref).toBe(
+      "https://docs.geteshu.com/getting-started/first-successful-run/",
+    );
+    expect(siteLinks.mcpDocHref).toBe("https://docs.geteshu.com/mcp/");
+    expect(siteLinks.architectureDocHref).toBe("https://docs.geteshu.com/architecture/");
+    expect(siteLinks.readinessDocHref).toBe(
+      "https://docs.geteshu.com/reference/collector-reducer-readiness/",
+    );
+    expect(siteLinks.telemetryDocHref).toBe("https://docs.geteshu.com/reference/telemetry/");
+    expect(siteLinks.supplyChainDemoHref).toBe(
+      "https://docs.geteshu.com/supply-chain-traceability/",
+    );
+    expect(siteLinks.replatformingDemoHref).toBe(
+      "https://docs.geteshu.com/guides/replatforming-runbook/",
+    );
   });
 
   it("tracks every upstream eshu-hq/eshu blob link in siteContentLinks against the pinned metadata snapshot", () => {

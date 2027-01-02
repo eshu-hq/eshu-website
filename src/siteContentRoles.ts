@@ -111,7 +111,7 @@ export const rolloutPhases: readonly RolloutPhase[] = [
     requirements:
       "Zero-Docker eshu-local on one repo, or eshu-deploy (Postgres + Neo4j via Compose/Helm) + read-only Git access",
     unlocks: [
-      "Zero-Docker eshu-local: index one checkout into SQLite, run exact dead-code checks & serve stdio MCP in under 60 seconds",
+      "Zero-Docker eshu-local: index one checkout into SQLite, list derived dead-code candidates (exact with --go-typecheck on qualifying pure Go code) & serve stdio MCP in under 60 seconds",
       `Org-scale cross-repo code graph across ${siteFacts.programmingLanguages} programming languages + config/IaC, dead code & code divergence`,
       "IaC & GitOps map (Terraform, Helm, K8s, ArgoCD, Flux, Crossplane, Compose) plus Backstage/OpsLevel/Cortex catalogs & CODEOWNERS",
       `${siteFacts.mcpToolsRegistered} read-only MCP tools (${siteFacts.mcpToolsProductionProfile} in production profile) via standalone eshu-mcp for Claude Code, Cursor, VS Code & Codex`,
@@ -148,7 +148,7 @@ export const rolloutPhases: readonly RolloutPhase[] = [
 export const opsFacts: readonly OpsFact[] = [
   {
     title: "Decoupled services, deployed together via eshu-deploy",
-    detail: `Deploy via Docker Compose or Helm from eshu-deploy: core intake and reducer (running all ${siteFacts.correlationPipelines} correlation pipelines in one worker), standalone eshu-api reading Postgres and Neo4j directly, standalone eshu-mcp, standalone eshu-cli, and the ${siteFacts.consoleWorkspaces}-workspace Console UI (Atlas (/), Services (/services), Repositories (/repositories), Security (/security), Infra (/infra), System (/system)). All ${siteFacts.optionalStandaloneCollectors} optional collectors plus ${siteFacts.experimentalCollectors} experimental Cloudflare collector stay off until enabled (${siteFacts.totalCollectors} collectors total including ${siteFacts.coreCollectors} core Git).`,
+    detail: `Deploy via Docker Compose or Helm chart 0.6.4 from eshu-deploy: core intake and reducer (graph correlation worker running all ${siteFacts.correlationPipelines} correlation pipelines in one worker), standalone eshu-api reading Postgres and Neo4j directly, standalone eshu-mcp (v0.4.0+), standalone eshu-cli (v0.3.0+), and the ${siteFacts.consoleWorkspaces}-workspace Console UI (eshu-console v0.2.0+; Atlas (/), Services (/services), Repositories (/repositories), Security (/security), Infra (/infra), System (/system)). All ${siteFacts.optionalStandaloneCollectors} optional collectors plus ${siteFacts.experimentalCollectors} experimental Cloudflare collector stay off until enabled (${siteFacts.totalCollectors} collectors total including ${siteFacts.coreCollectors} core Git).`,
   },
   {
     title: "Rebuildable graph from durable Postgres facts",
