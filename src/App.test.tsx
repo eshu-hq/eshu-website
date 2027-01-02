@@ -52,6 +52,18 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /eshu docs verify docs\/runbook\.md/i }));
     expect(screen.getByText(/Checked claims: 14/i)).toBeInTheDocument();
 
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /eshu pack test packs\/example\.yaml --fixtures testdata\/corpus\.yaml/i,
+      }),
+    );
+    expect(screen.getByText(/Suite: correlation-dsl · 6\/6 cells passed/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /Extend correlation with YAML rule packs — no Go required/i,
+      }),
+    ).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole("tab", { name: /3\. Full stack \(eshu-deploy\)/i }));
     expect(
       screen.getByText(/git clone https:\/\/github\.com\/eshu-hq\/eshu-deploy/i),

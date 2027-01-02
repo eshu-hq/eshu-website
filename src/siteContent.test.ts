@@ -411,6 +411,12 @@ describe("siteContent", () => {
     expect(serialized).toContain("https://docs.geteshu.com/operate/security-and-data-boundary/");
     expect(serialized).toContain("https://docs.geteshu.com/operate/rbac-and-permissions/");
     expect(serialized).toContain("https://docs.geteshu.com/operate/audit-log-schema/");
+    expect(serialized).toContain("correlation-pack/v1");
+    expect(serialized).toContain("eshu pack validate");
+    expect(serialized).toContain("eshu pack test");
+    expect(serialized).toContain("eshu pack diff");
+    expect(serialized).toContain("eshu-registry");
+    expect(siteContent.rulePackOverview.pillars).toHaveLength(3);
   });
 
   it("tracks every upstream eshu-hq/eshu blob link in siteContentLinks against the pinned metadata snapshot", () => {

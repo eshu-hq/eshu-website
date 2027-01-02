@@ -56,6 +56,12 @@ export const rbacDocHref = `${docsHref}operate/rbac-and-permissions/`;
 /** Audit log schema and SIEM export reference. */
 export const auditLogSchemaDocHref = `${docsHref}operate/audit-log-schema/`;
 
+/** Declarative correlation-pack/v1 rule-pack authoring guide. */
+export const correlationPackDocHref = `${docsHref}guides/correlation-pack-authoring/`;
+
+/** Community extension discovery index (collectors, rule packs, reducers). */
+export const registryHref = "https://github.com/eshu-hq/eshu-registry";
+
 /** Security policy. */
 export const securityHref = "https://github.com/eshu-hq/eshu/blob/main/SECURITY.md";
 

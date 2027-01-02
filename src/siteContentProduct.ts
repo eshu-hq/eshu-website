@@ -1,10 +1,17 @@
 import { siteFacts } from "./siteContentFacts";
-import { auditLogSchemaDocHref, rbacDocHref, securityBoundaryDocHref } from "./siteContentLinks";
+import {
+  auditLogSchemaDocHref,
+  correlationPackDocHref,
+  rbacDocHref,
+  registryHref,
+  securityBoundaryDocHref,
+} from "./siteContentLinks";
 import type {
   CapabilityTab,
   MetricStat,
   PipelineStep,
   PrincipleItem,
+  RulePackOverview,
   SurfaceItem,
 } from "./siteContentTypes";
 
@@ -330,14 +337,53 @@ export const surfaces: readonly SurfaceItem[] = [
     title: "Go Collector SDK & Host",
     metric: `${siteFacts.productRepos} product repos (${siteFacts.orgRepos} public org repos)`,
     description:
-      "Build and run out-of-tree read-only collectors without importing Eshu core, managed with fail-closed producer grants.",
+      "Extend Eshu with out-of-tree Go collectors, declarative correlation-pack/v1 rule packs, and the community registry — all enforced with fail-closed grants.",
     bullets: [
-      "eshu-sdk Go modules with byte-checked fact contracts",
-      "eshu component CLI (init, verify, install, grant, diagnostics)",
-      "eshu-extension-host & signed webhook intake (eshu-webhook)",
+      "eshu-sdk Go modules (collector, factschema, rulepack, reducer, registry)",
+      "eshu pack (validate, test, diff) & eshu component (init, verify, install, grant)",
+      "eshu-extension-host, signed webhook intake (eshu-webhook) & eshu-registry",
+    ],
+    docLinks: [
+      { label: "Correlation pack authoring", href: correlationPackDocHref },
+      { label: "Community registry", href: registryHref },
     ],
   },
 ];
+
+/** Public overview of declarative correlation-pack/v1 rule packs, eshu pack, and eshu-registry. */
+export const rulePackOverview: RulePackOverview = {
+  kicker: "Declarative extensibility · correlation-pack/v1",
+  heading: "Extend correlation with YAML rule packs — no Go required",
+  summary:
+    "Write bounded correlation-pack/v1 YAML or JSON rule packs to link facts into nodes, edges, or prefixed properties without touching Eshu core. Every pack runs in process under hard limits, routes decisions through core admission, retracts cleanly on tombstones, and loads via ESHU_RULE_PACK_DIR with pinned sha256 digests.",
+  pillars: [
+    {
+      tag: "Author · JSON Schema",
+      title: "Bounded correlation-pack/v1 documents",
+      command: "api_version: correlation-pack/v1",
+      description:
+        "Declare inputs, indexes, rules, hard limits, outputs, and retraction keys with editor autocompletion from the committed JSON Schemas and a digest-pinned manifest.yaml.",
+    },
+    {
+      tag: "Verify · eshu pack",
+      title: "Offline validate, test, and diff",
+      command: "eshu pack validate · test · diff",
+      description:
+        "Check schema bounds and manifest grants with eshu pack validate, prove all six conformance cells offline with eshu pack test, and preview intent changes with eshu pack diff.",
+    },
+    {
+      tag: "Discover · eshu-registry",
+      title: "Sharded community extension index",
+      command: "eshu registry search · verify",
+      description:
+        "Browse and verify community collectors, rule packs, and reducers in the metadata-only eshu-hq/eshu-registry index with offline signature and compatibility checks.",
+    },
+  ],
+  links: [
+    { label: "Correlation pack authoring guide", href: correlationPackDocHref },
+    { label: "Explore eshu-registry", href: registryHref },
+  ],
+};
 
 /** Calm, evidence-first principles with zero vendor comparisons. */
 export const principles: readonly PrincipleItem[] = [
