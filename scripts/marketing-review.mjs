@@ -66,7 +66,7 @@ const contract = {
       href: "https://docs.geteshu.com/",
     },
   ],
-  askEshuPositioning: ["organizational knowledge base", "eshu demo up", "230"],
+  askEshuPositioning: ["organizational knowledge base", "eshu demo up", "232"],
   quickstartLead: {
     firstTabIncludes: "eshu-local",
     cardIncludes: ["Zero Docker", "eshu-local index", "eshu-local dead-code", "eshu-local mcp"],

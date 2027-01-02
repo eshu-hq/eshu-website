@@ -5,6 +5,7 @@ import {
   type MarketingReviewContract,
   type ViewportObservation,
 } from "./marketingReview";
+import { siteContent } from "./siteContent";
 
 const contract: MarketingReviewContract = {
   anchors: [
@@ -166,5 +167,22 @@ describe("evaluateMarketingReview", () => {
     expect(
       result.findings.find((item) => item.check === "quickstart:card:eshu-local index")?.severity,
     ).toBe("fail");
+  });
+
+  it("keeps shipped quickstart copy from claiming bare eshu-local dead-code is exact by default", () => {
+    const localTab = siteContent.quickstartTabs[0];
+    const shipped = `${localTab.description}\n${localTab.commands.join("\n")}\n${siteContent.rolloutPhases[0]?.unlocks.join("\n")}`;
+    expect(shipped).toContain("eshu-local dead-code");
+    expect(shipped).toMatch(/derived/i);
+    expect(shipped).toContain("--go-typecheck");
+    expect(shipped).not.toMatch(/query exact dead code/i);
+    expect(shipped).not.toMatch(/exact dead-code checks/i);
+    expect(JSON.stringify(siteContent)).not.toContain("post-Wave-3");
+    expect(siteContent.facts.mcpToolsRegistered).toBe(232);
+    expect(siteContent.facts.mcpToolsProductionProfile).toBe(228);
+    expect(siteContent.facts.productRepos).toBe(41);
+    expect(siteContent.facts.orgRepos).toBe(42);
+    expect(siteContent.facts.httpApiRoutes).toBe(341);
+    expect(siteContent.facts.httpApiPaths).toBe(332);
   });
 });

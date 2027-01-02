@@ -25,12 +25,12 @@ export const metrics: readonly MetricStat[] = [
   {
     value: String(siteFacts.httpApiRoutes),
     label: "HTTP API routes",
-    detail: "Served by standalone eshu-api (OpenAPI)",
+    detail: `${siteFacts.httpApiRoutes} HTTP API operations (${siteFacts.httpApiPaths} paths) served by standalone eshu-api (OpenAPI)`,
   },
   {
     value: String(siteFacts.correlationPipelines),
     label: "Correlation pipelines",
-    detail: `Run inside one reducer worker (not ${siteFacts.correlationPipelines} pods)`,
+    detail: `Run inside one reducer (graph correlation worker), not ${siteFacts.correlationPipelines} pods`,
   },
   {
     value: String(siteFacts.consoleWorkspaces),
@@ -65,7 +65,7 @@ export const capabilityTabs: readonly CapabilityTab[] = [
       },
       {
         title: "Trace data & control flow across functions",
-        tag: "CFG · PDG · Taint",
+        tag: "CFG · PDG · Taint (control-flow, data-flow, and taint analysis)",
         description:
           "Follow how user input and variables move through code using control-flow graphs, program dependence graphs, reaching definitions, and taint paths over /api/v0/code/flow/*.",
       },
@@ -266,7 +266,7 @@ export const pipeline: readonly PipelineStep[] = [
     step: "03",
     label: `${siteFacts.correlationPipelines} correlation pipelines`,
     detail:
-      "Idempotent reducer workers admit evidence, link cross-source entities, and gate edges on readiness.",
+      "Idempotent reducer (graph correlation worker) pipelines admit evidence, link cross-source entities, and gate edges on readiness.",
   },
   {
     step: "04",
@@ -324,22 +324,22 @@ export const surfaces: readonly SurfaceItem[] = [
   },
   {
     title: "HTTP API",
-    metric: `${siteFacts.httpApiRoutes} OpenAPI routes`,
+    metric: `${siteFacts.httpApiRoutes} HTTP API operations (${siteFacts.httpApiPaths} paths)`,
     description:
       "Standalone eshu-api reads Neo4j and Postgres directly, serving the same bounded query model and authorization passthrough under /api/v0 and /api/v1.",
     bullets: [
       "Canonical { data, truth, error } envelopes with explicit freshness and omissions",
-      "Code-flow endpoints (CFG, PDG, reaching-def, taint-path) and Ask Eshu streaming",
+      "Code-flow endpoints (CFG, PDG, reaching-def, taint-path: control-flow, data-flow, and taint analysis) and Ask Eshu streaming",
       "OpenAPI specification served directly at /api/v0/openapi.json",
     ],
   },
   {
     title: "Go Collector SDK & Host",
-    metric: `${siteFacts.productRepos} product repos (${siteFacts.orgRepos} public org repos)`,
+    metric: `${siteFacts.productRepos} product repos (${siteFacts.orgRepos} active public)`,
     description:
       "Extend Eshu with out-of-tree Go collectors, declarative correlation-pack/v1 rule packs, and the community registry — enforced with fail-closed grants and offline signature checks.",
     bullets: [
-      "eshu-sdk Go modules (collector, factschema, rulepack, reducer, registry)",
+      "13 eshu-sdk Go modules (apicontract, collector, collectorpack, factschema, otel, parsercontract, reducer, registry, rulepack, runtimecontract, terraformschema, wirecontract, workflowv1)",
       "eshu pack (validate, test, diff) & eshu component API reads in eshu-cli; core eshu-admin component (init, verify, install, grant)",
       "eshu-extension-host, signed webhook intake (eshu-webhook) & eshu-registry",
     ],

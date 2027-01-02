@@ -1,7 +1,7 @@
 /** Primary GitHub repository for Eshu core and docs. */
 export const githubHref = "https://github.com/eshu-hq/eshu";
 
-/** GitHub organization holding all 40 product (46 public org) Eshu repositories. */
+/** GitHub organization holding all 41 product (42 active public) Eshu repositories. */
 export const orgHref = "https://github.com/eshu-hq";
 
 /** Deployment repository holding Helm charts, Docker Compose, and GitOps examples. */
@@ -17,35 +17,28 @@ export const docsHref = "https://docs.geteshu.com/";
 export const repositoriesHref = "https://github.com/eshu-hq/eshu/blob/main/REPOSITORIES.md";
 
 /** Demo mode guide (zero-credential synthetic organization). */
-export const demoDocHref =
-  "https://github.com/eshu-hq/eshu/blob/main/docs/public/getting-started/first-five-questions.md";
+export const demoDocHref = `${docsHref}getting-started/first-five-questions/`;
 
 /** First successful run onboarding guide. */
-export const firstRunDocHref =
-  "https://github.com/eshu-hq/eshu/blob/main/docs/public/getting-started/first-successful-run.md";
+export const firstRunDocHref = `${docsHref}getting-started/first-successful-run/`;
 
 /** MCP setup and client authentication guide. */
-export const mcpDocHref = "https://github.com/eshu-hq/eshu/blob/main/docs/public/mcp/index.md";
+export const mcpDocHref = `${docsHref}mcp/`;
 
 /** Architecture documentation. */
-export const architectureDocHref =
-  "https://github.com/eshu-hq/eshu/blob/main/docs/public/architecture.md";
+export const architectureDocHref = `${docsHref}architecture/`;
 
 /** Collector and reducer readiness lanes. */
-export const readinessDocHref =
-  "https://github.com/eshu-hq/eshu/blob/main/docs/public/reference/collector-reducer-readiness.md";
+export const readinessDocHref = `${docsHref}reference/collector-reducer-readiness/`;
 
 /** Telemetry, metrics, traces, and canonical logging reference. */
-export const telemetryDocHref =
-  "https://github.com/eshu-hq/eshu/blob/main/docs/public/reference/telemetry/index.md";
+export const telemetryDocHref = `${docsHref}reference/telemetry/`;
 
 /** Public supply-chain demo runbook. */
-export const supplyChainDemoHref =
-  "https://github.com/eshu-hq/eshu/blob/main/docs/public/supply-chain-traceability.md";
+export const supplyChainDemoHref = `${docsHref}supply-chain-traceability/`;
 
 /** Public AWS-to-Azure re-platforming demo runbook. */
-export const replatformingDemoHref =
-  "https://github.com/eshu-hq/eshu/blob/main/docs/public/guides/replatforming-runbook.md";
+export const replatformingDemoHref = `${docsHref}guides/replatforming-runbook/`;
 
 /** Security and data boundary brief (data residency, read-only boundaries, SSO/RBAC/audit). */
 export const securityBoundaryDocHref = `${docsHref}operate/security-and-data-boundary/`;

@@ -43,4 +43,10 @@ describe("marketing review runtime", () => {
     expect(script).toContain("https://docs.geteshu.com/");
     expect(linksSrc).toContain("https://docs.geteshu.com/");
   });
+
+  it("pins the rendered MCP tool-count positioning phrase to the current registered count", async () => {
+    const script = await readFile(new URL("./marketing-review.mjs", import.meta.url), "utf8");
+    expect(script).toContain('"232"');
+    expect(script).not.toContain('"230"');
+  });
 });
