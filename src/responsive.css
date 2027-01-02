@@ -27,7 +27,8 @@
   }
 
   .rollout-grid,
-  .principles-editorial {
+  .principles-editorial,
+  .rule-pack-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -145,6 +146,7 @@
   .ops-grid,
   .pipeline-flow,
   .principles-editorial,
+  .rule-pack-grid,
   .footer-columns,
   .console-mini-body {
     grid-template-columns: 1fr;

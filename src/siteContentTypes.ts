@@ -127,6 +127,23 @@ export interface SurfaceItem {
   readonly docLinks?: readonly NavItem[];
 }
 
+/** One stage in the declarative rule-pack and community registry overview. */
+export interface RulePackPillar {
+  readonly tag: string;
+  readonly title: string;
+  readonly command: string;
+  readonly description: string;
+}
+
+/** Public overview of correlation-pack/v1 rule packs, eshu pack, and eshu-registry. */
+export interface RulePackOverview {
+  readonly kicker: string;
+  readonly heading: string;
+  readonly summary: string;
+  readonly pillars: readonly RulePackPillar[];
+  readonly links: readonly NavItem[];
+}
+
 /** Calm, factual engineering principle explaining why Eshu behaves as it does. */
 export interface PrincipleItem {
   readonly title: string;

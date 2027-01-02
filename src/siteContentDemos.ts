@@ -175,6 +175,22 @@ export const commandDemos: readonly CommandDemo[] = [
     ],
   },
   {
+    id: "pack-test",
+    command: "eshu pack test packs/example.yaml --fixtures testdata/corpus.yaml",
+    surface: "CLI",
+    summary:
+      "Validate and run the offline six-cell correlation-pack/v1 conformance suite (paired with eshu pack validate and eshu pack diff).",
+    output: [
+      "Suite: correlation-dsl · 6/6 cells passed (offline, zero containers)",
+      "  schema-validation:    PASS (canonical sha256 digest matches YAML/JSON)",
+      "  positive-admission:   PASS (LOGS_TO edge + admission_decision; truth clamped)",
+      "  negative-suppression: PASS (missing/stale inputs write 0 graph intents)",
+      "  ambiguous-abstention: PASS (colliding targets abstain with index_ambiguous)",
+      "  determinism:          PASS (order-independent across shuffled fact inputs)",
+      "  retraction:           PASS (tombstone retracts target edge and properties only)",
+    ],
+  },
+  {
     id: "ask",
     command: "POST /api/v0/ask",
     surface: "HTTP API",

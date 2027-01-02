@@ -52,6 +52,43 @@ describe("App", () => {
     fireEvent.click(screen.getByRole("button", { name: /eshu docs verify docs\/runbook\.md/i }));
     expect(screen.getByText(/Checked claims: 14/i)).toBeInTheDocument();
 
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: /eshu pack test packs\/example\.yaml --fixtures testdata\/corpus\.yaml/i,
+      }),
+    );
+    expect(screen.getByText(/Suite: correlation-dsl · 6\/6 cells passed/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: /Extend correlation with YAML rule packs — no Go required/i,
+      }),
+    ).toBeInTheDocument();
+    const sdkRefs = screen.getByLabelText("Go Collector SDK & Host references");
+    expect(
+      sdkRefs.querySelector(
+        'a[href="https://docs.geteshu.com/guides/correlation-pack-authoring/"]',
+      ),
+    ).toHaveTextContent(/Correlation pack authoring/i);
+    expect(
+      sdkRefs.querySelector('a[href="https://github.com/eshu-hq/eshu-registry"]'),
+    ).toHaveTextContent(/Community registry/i);
+    const rulePackGuideLink = screen.getByRole("link", {
+      name: /Correlation pack authoring guide/i,
+    });
+    expect(rulePackGuideLink).toHaveAttribute(
+      "href",
+      "https://docs.geteshu.com/guides/correlation-pack-authoring/",
+    );
+    const registryLink = screen.getByRole("link", { name: /Explore eshu-registry/i });
+    expect(registryLink).toHaveAttribute("href", "https://github.com/eshu-hq/eshu-registry");
+    for (const pillar of [
+      /Bounded correlation-pack\/v1 documents/i,
+      /Offline validate, test, and diff/i,
+      /Sharded community extension index/i,
+    ]) {
+      expect(screen.getByRole("heading", { name: pillar })).toBeInTheDocument();
+    }
+
     fireEvent.click(screen.getByRole("tab", { name: /3\. Full stack \(eshu-deploy\)/i }));
     expect(
       screen.getByText(/git clone https:\/\/github\.com\/eshu-hq\/eshu-deploy/i),

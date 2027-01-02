@@ -398,8 +398,46 @@ export function SurfacesSection(): React.JSX.Element {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
+            {surface.docLinks ? (
+              <div className="surface-doc-links" aria-label={`${surface.title} references`}>
+                {surface.docLinks.map((link) => (
+                  <a className="surface-doc-link" key={link.label} href={link.href}>
+                    {link.label}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </article>
         ))}
+      </div>
+
+      <div className="rule-pack-overview" id="rule-packs" aria-labelledby="rule-packs-title">
+        <div className="rule-pack-overview-head">
+          <div>
+            <span className="section-kicker">{siteContent.rulePackOverview.kicker}</span>
+            <h3 id="rule-packs-title">{siteContent.rulePackOverview.heading}</h3>
+            <p>{siteContent.rulePackOverview.summary}</p>
+          </div>
+          <div className="rule-pack-links">
+            {siteContent.rulePackOverview.links.map((link) => (
+              <a className="inline-doc-link" key={link.label} href={link.href}>
+                {link.label}
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="rule-pack-grid">
+          {siteContent.rulePackOverview.pillars.map((pillar) => (
+            <article className="rule-pack-card" key={pillar.title}>
+              <span className="chip-tag">{pillar.tag}</span>
+              <h4>{pillar.title}</h4>
+              <code className="rule-pack-command">{pillar.command}</code>
+              <p>{pillar.description}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

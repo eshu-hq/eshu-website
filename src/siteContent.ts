@@ -4,6 +4,7 @@ import { siteFacts } from "./siteContentFacts";
 import {
   architectureDocHref,
   auditLogSchemaDocHref,
+  correlationPackDocHref,
   demoDocHref,
   deployHref,
   docsHref,
@@ -15,6 +16,7 @@ import {
   orgHref,
   rbacDocHref,
   readinessDocHref,
+  registryHref,
   replatformingDemoHref,
   repositoriesHref,
   securityBoundaryDocHref,
@@ -22,7 +24,14 @@ import {
   supplyChainDemoHref,
   telemetryDocHref,
 } from "./siteContentLinks";
-import { capabilityTabs, metrics, pipeline, principles, surfaces } from "./siteContentProduct";
+import {
+  capabilityTabs,
+  metrics,
+  pipeline,
+  principles,
+  rulePackOverview,
+  surfaces,
+} from "./siteContentProduct";
 import { opsFacts, roleScenarios, rolloutPhases } from "./siteContentRoles";
 import type { FooterGroup, NavItem } from "./siteContentTypes";
 
@@ -45,6 +54,8 @@ export type {
   ReadinessLegendItem,
   RoleScenario,
   RolloutPhase,
+  RulePackOverview,
+  RulePackPillar,
   SurfaceItem,
 } from "./siteContentTypes";
 
@@ -72,6 +83,8 @@ export const siteContent = {
     securityBoundary: securityBoundaryDocHref,
     rbac: rbacDocHref,
     auditLogSchema: auditLogSchemaDocHref,
+    correlationPack: correlationPackDocHref,
+    registry: registryHref,
   },
   hero: {
     eyebrow: "MIT-licensed · Self-hosted · Zero vendor telemetry",
@@ -97,6 +110,7 @@ export const siteContent = {
   pipeline,
   commandDemos,
   surfaces,
+  rulePackOverview,
   principles,
   quickstartTabs,
   closing: {
@@ -113,6 +127,7 @@ export const siteContent = {
         { label: "First Successful Run", href: firstRunDocHref },
         { label: "Connect MCP", href: mcpDocHref },
         { label: "Architecture", href: architectureDocHref },
+        { label: "Correlation Pack Authoring", href: correlationPackDocHref },
         { label: "Security & Data Boundary", href: securityBoundaryDocHref },
         { label: "RBAC & Permissions", href: rbacDocHref },
         { label: "Audit Log Schema", href: auditLogSchemaDocHref },
@@ -133,6 +148,7 @@ export const siteContent = {
       heading: "Open Source",
       links: [
         { label: "eshu-hq/eshu", href: githubHref },
+        { label: "Community Registry (eshu-registry)", href: registryHref },
         { label: `All ${siteFacts.productRepos} Product Repositories`, href: repositoriesHref },
         { label: "GitHub Organization", href: orgHref },
         { label: "Security Policy", href: securityHref },
