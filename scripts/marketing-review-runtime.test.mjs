@@ -44,9 +44,15 @@ describe("marketing review runtime", () => {
     expect(linksSrc).toContain("https://docs.geteshu.com/");
   });
 
-  it("pins the rendered MCP tool-count positioning phrase to the current registered count", async () => {
-    const script = await readFile(new URL("./marketing-review.mjs", import.meta.url), "utf8");
-    expect(script).toContain('"232"');
-    expect(script).not.toContain('"230"');
+  it("pins askEshuPositioning MCP tool count to the metadata snapshot registered count", async () => {
+    const [script, rawSnapshot] = await Promise.all([
+      readFile(new URL("./marketing-review.mjs", import.meta.url), "utf8"),
+      readFile(new URL("../src/data/eshu-metadata.snapshot.json", import.meta.url), "utf8"),
+    ]);
+    const snapshot = JSON.parse(rawSnapshot);
+    const match = script.match(/askEshuPositioning:\s*(\[[^\]]+\])/);
+    expect(match).not.toBeNull();
+    const phrases = JSON.parse(match[1]);
+    expect(phrases).toContain(String(snapshot.mcpToolsRegistered));
   });
 });
