@@ -215,7 +215,7 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     prerequisites:
       "Requires a local git repository (macOS or Linux; no Docker, Postgres, or Neo4j required)",
     description:
-      "Download the eshu-local (v0.1.0) release binary (or build from source), index any git repository into an embedded SQLite code graph in seconds, query exact dead code from the CLI, and serve stdio MCP to your coding agent.",
+      "Download the eshu-local (v0.1.1) release binary (or build from source), index any git repository into an embedded SQLite code graph in seconds, query exact dead code from the CLI, and serve stdio MCP to your coding agent.",
     commands: [
       "# Download the eshu-local release binary from https://github.com/eshu-hq/eshu-local/releases",
       "# Then run from inside any local git repository:",
@@ -236,7 +236,7 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     description:
       "Spin up an isolated synthetic organization seeded with sample repositories, infrastructure, and security fixtures on the full stack. No cloud keys, Git tokens, or external credentials required.",
     commands: [
-      "curl -fsSL https://raw.githubusercontent.com/eshu-hq/eshu/main/scripts/install.sh | ESHU_VERSION=v0.2.3 sh",
+      "curl -fsSL https://raw.githubusercontent.com/eshu-hq/eshu/main/scripts/install.sh | ESHU_VERSION=v0.3.0 sh",
       'export PATH="$HOME/.local/bin:$PATH"',
       "git clone https://github.com/eshu-hq/eshu.git",
       "git clone https://github.com/eshu-hq/eshu-deploy.git",
@@ -252,7 +252,7 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     label: "3. Full stack (eshu-deploy)",
     badge: "Postgres + Neo4j · Compose & Helm",
     prerequisites:
-      "Requires Docker Compose or Kubernetes + Helm, plus standalone eshu-cli (v0.2.3+) for eshu first-run (pulls prebuilt GHCR images pinned in eshu-deploy, no Go toolchain needed)",
+      "Requires Docker Compose or Kubernetes + Helm, plus standalone eshu-cli (v0.3.0+) for eshu first-run (pulls prebuilt GHCR images pinned in eshu-deploy, no Go toolchain needed)",
     description: `Step up from single-repo local mode to the org-scale stack: standalone eshu-api, standalone eshu-mcp, core intake & reducer, the ${siteFacts.consoleWorkspaces}-workspace Console UI, Postgres, and Neo4j.`,
     commands: [
       "git clone https://github.com/eshu-hq/eshu-deploy.git && cd eshu-deploy",
@@ -269,17 +269,17 @@ export const quickstartTabs: readonly QuickstartTab[] = [
     label: "4. Connect MCP (hosted or local)",
     badge: "Claude · Cursor · VS Code · Codex",
     prerequisites:
-      "Requires standalone eshu-cli (v0.2.3+) for hosted MCP setup, or standalone eshu-local (v0.1.0) for zero-Docker local SQLite stdio",
+      "Requires standalone eshu-cli (v0.3.0+) for hosted MCP setup, or standalone eshu-local (v0.1.1) for zero-Docker local SQLite stdio",
     description:
       "Write a client config for a running Compose or hosted Postgres + Neo4j stack over Streamable HTTP, or wire a single checkout over zero-Docker local SQLite stdio via standalone eshu-local.",
     commands: [
       "# Connect to a running Docker Compose or hosted Eshu stack (Streamable HTTP):",
       "eshu mcp setup --hosted --platform claude --auth shared-key --write    # or cursor, vscode, codex",
-      "# Or wire zero-Docker local SQLite stdio MCP for one repo via standalone eshu-local (v0.1.0):",
+      "# Or wire zero-Docker local SQLite stdio MCP for one repo via standalone eshu-local (v0.1.1):",
       "eshu-local hooks install && eshu-local hooks snippet --client claude",
       `# Optional: set ESHU_MCP_TOOL_SURFACE=router on the MCP server to collapse ${siteFacts.mcpToolsRegistered} tools to find_tool + call_tool + batch_call_tools`,
       '# Open your repo, restart your IDE, and ask: "Use Eshu to trace this service"',
     ],
-    note: "Compose and hosted deployments serve Streamable HTTP at POST /mcp with shared-key, scoped-token, or OIDC auth. Standalone eshu-local (v0.1.0) provides local SQLite stdio directly on one checkout without Docker or Neo4j.",
+    note: "Compose and hosted deployments serve Streamable HTTP at POST /mcp with shared-key, scoped-token, or OIDC auth. Standalone eshu-local (v0.1.1) provides local SQLite stdio directly on one checkout without Docker or Neo4j.",
   },
 ];
