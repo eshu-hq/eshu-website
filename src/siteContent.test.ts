@@ -172,6 +172,8 @@ describe("siteContent", () => {
     expect(snapshot._sync.refreshNote).not.toContain("post-Wave-3");
     expect(snapshot._sync.refreshNote).not.toContain("Helm chart 0.6.0");
     expect(snapshot._sync.refreshNote).toContain("Helm chart 0.6.4");
+    expect(snapshot._sync.refreshNote).toContain("helm-eshu-v0.6.4");
+    expect(snapshot._sync.refreshNote).not.toMatch(/3669f120[^)]*Helm chart 0\.6\.4/);
     expect(new Date(`${snapshot._sync.refreshedAt}T00:00:00Z`).toISOString().slice(0, 10)).toBe(
       snapshot._sync.refreshedAt,
     );
@@ -430,7 +432,8 @@ describe("siteContent", () => {
     const sdkSurface = siteContent.surfaces.find((s) => s.title === "Go Collector SDK & Host");
     expect(sdkSurface).toBeDefined();
     const sdkBullets = (sdkSurface?.bullets ?? []).join("\n");
-    expect(sdkBullets).toContain("eshu-admin component");
+    expect(sdkBullets).toContain("eshu component API reads in eshu-cli");
+    expect(sdkBullets).toContain("eshu-admin component (init, verify, install, grant)");
     expect(sdkBullets).not.toContain("eshu component (init,");
   });
 
